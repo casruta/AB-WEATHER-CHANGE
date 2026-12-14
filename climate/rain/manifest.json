@@ -1,0 +1,47 @@
+{
+  "dataset": "https://open.canada.ca/data/en/dataset/d8616c52-a812-44ad-8754-7bcc0d8de305",
+  "publisher": "Environment and Climate Change Canada",
+  "retrieved": "2026-12-14",
+  "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fclimate%2Fscientificknowledge%2Fadjusted-and-homogenized-canadian-climate-data-ahccd%2Fadjusted-daily-rainfall-snowfall%2Fstns3346_dataQCed_20250215.zip",
+  "sha256": "d127809c283edbdf16dca1de09554b14e1822ca1a63f767ede00647432223365",
+  "members": {
+    "3012208": {
+      "path": "stns3346_dataQCed_20250215/DLY/3012208_QCdRSP.txt",
+      "sha256": "6a13445014bfddd73afe7130da79121eeaf0f5bbf3a0e5f72501c3f79396a0a8",
+      "latitude": 53.5733,
+      "longitude": -113.5183
+    },
+    "3010890": {
+      "path": "stns3346_dataQCed_20250215/DLY/3010890_QCdRSP.txt",
+      "sha256": "40d10a7fda809bfe61fd4f4a04f2ea6e22c20b581958ec1c667c20840922814d",
+      "latitude": 52.3192,
+      "longitude": -111.4695
+    },
+    "3081680": {
+      "path": "stns3346_dataQCed_20250215/DLY/3081680_QCdRSP.txt",
+      "sha256": "ec27737f4a5820b1e6baa930fcc8b588fd001a8b1c9cd626bba713cc1c149799",
+      "latitude": 54.4167,
+      "longitude": -110.2833
+    },
+    "3033880": {
+      "path": "stns3346_dataQCed_20250215/DLY/3033880_QCdRSP.txt",
+      "sha256": "28ada8036a4d426041cbf0faeb24f5dc6b36a754aaf092e0de55f869a7c56247",
+      "latitude": 49.6303,
+      "longitude": -112.7997
+    },
+    "3012205": {
+      "path": "stns3346_dataQCed_20250215/DLY/3012205_QCdRSP.txt",
+      "sha256": "3998ae2b41b04732e17a968cfe18c8ee230d39a613cfd07f8d85486c3bb85f12",
+      "latitude": 53.3167,
+      "longitude": -113.5833
+    }
+  },
+  "AdjDlyRS_ReadMe.docx": {
+    "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fclimate%2Fscientificknowledge%2Fadjusted-and-homogenized-canadian-climate-data-ahccd%2Fadjusted-daily-rainfall-snowfall%2FAdjDlyRS_ReadMe.docx",
+    "sha256": "1a290e5eaaa1f06a5a68cc9aa2a9f0a1415f5d3763ad01cf8f80b0d71e1534ae"
+  },
+  "StationSIS_3346.xlsx": {
+    "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fclimate%2Fscientificknowledge%2Fadjusted-and-homogenized-canadian-climate-data-ahccd%2Fadjusted-daily-rainfall-snowfall%2FStationSIS_3346.xlsx",
+    "sha256": "b0147f5ff72c41ad6a0fcbff6a4147abc60c7e7f1b05e8eed841e258fd5b00e6"
+  }
+}
