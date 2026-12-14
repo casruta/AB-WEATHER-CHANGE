@@ -75,7 +75,10 @@ def station_observations(contents, station, through):
     required.update(column for pair in FIELDS.values() for column in pair)
     if not required.issubset(source.columns):
         raise ValueError(f"Station {station} is missing expected ECCC columns")
-    if set(source["Climate ID"]) != {climate_id} or set(source["Station Name"]) != {name}:
+    valid_names = {name}
+    if station == "1870" and through.year < 2026:
+        valid_names.add(name.removesuffix(" UA"))
+    if set(source["Climate ID"]) != {climate_id} or not set(source["Station Name"]) <= valid_names:
         raise ValueError(f"Unexpected station identity for {station}")
 
     dates = pd.to_datetime(source["Date/Time"], format="%Y-%m-%d")
@@ -102,6 +105,30 @@ def station_observations(contents, station, through):
 
     observed = clean.loc[clean[list(FIELDS)].ne("").any(axis="columns")].copy()
     return observed, selected
+
+
+def historical_network(archive_path, existing):
+    """Rebuild the four comparison series only from the reviewed ECCC vintage."""
+    rows = []
+    with ZipFile(archive_path) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        if manifest["missing"]:
+            raise ValueError("Historical source archive is incomplete")
+        for station in BASELINE_STATIONS:
+            for year in range(2000, 2026):
+                path = f"{station}_{year}.csv"
+                data = archive.read(path)
+                entry = manifest["exports"][path]
+                if sha256(data).hexdigest() != entry["sha256"] or entry["url"] != export_url(station, year):
+                    raise ValueError(f"Historical source mismatch for {path}")
+                frame, _ = station_observations(data, station, date(year, 12, 31))
+                rows.append(frame)
+    mask = existing["Station ID"].isin(BASELINE_STATIONS) & existing["Date"].str[:4].between("2000", "2025")
+    # Keep the previous order of the station blocks, including stations outside the study.
+    order = {station: i for i, station in enumerate(existing["Station ID"].unique())}
+    result = pd.concat([existing.loc[~mask], *rows], ignore_index=True)
+    return (result.assign(position=result["Station ID"].map(order))
+            .sort_values(["position", "Date"]).drop(columns="position"))
 
 
 def merge_year(existing, refreshed, year):
@@ -204,6 +231,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", type=date.fromisoformat, help="Last Edmonton observation date (YYYY-MM-DD)")
     parser.add_argument("--source-archive", type=Path, help="Reproduce a refresh from its original ECCC exports")
+    parser.add_argument("--history-archive", type=Path,
+                        help="Rebuild the reviewed 2000–2025 comparison network in a separate output directory")
     parser.add_argument("--output-dir", type=Path, default=ROOT, help="Write the refresh to another directory")
     args = parser.parse_args()
     today = datetime.now(ZoneInfo("America/Edmonton")).date()
@@ -235,6 +264,10 @@ def main():
         }
 
     existing = pd.read_csv(ROOT / CLEAN, dtype=str, keep_default_na=False)
+    if args.history_archive:
+        if args.output_dir.resolve() == ROOT.resolve():
+            parser.error("Use --output-dir and review historical revisions before replacing the baseline")
+        existing = historical_network(args.history_archive, existing)
     refreshed = pd.concat(observations.values(), ignore_index=True)
     if refreshed.empty:
         parser.error("ECCC returned no observations for the requested window")
