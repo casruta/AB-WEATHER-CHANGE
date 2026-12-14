@@ -1,0 +1,3 @@
+period,days,station_days,stations,baseline_observations,observed_c,baseline_c,difference_c
+2026-01-01 to 2026-12-13,347,1130,4,27870,5.330442,4.247172,1.083271
+2025-01-01 to 2025-12-31,365,1263,4,31118,4.606097,3.730977,0.875120
