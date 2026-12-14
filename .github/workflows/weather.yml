@@ -31,6 +31,7 @@ jobs:
         run: |
           python -B -m unittest discover -v
           python -B docs/tools/check_release.py
+          python -B check_climate.py
           python -B weather_report.py
       - name: Rebuild the station tables and render the figures
         env:
