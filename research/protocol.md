@@ -30,3 +30,7 @@ Report seasonal and local trends, hot days (maximum at least 30 or 35 °C), cold
 ## Review and delivery
 
 Use the [tool selection guide](../docs/TOOL_SELECTION.md). Prefer existing pandas, NumPy, SciPy and Matplotlib for tables, calculation checks and figures. Use specialist readers and geographical libraries only to decode government grids and estimate area. Check geographical support against official boundaries. Keep expensive raw retrieval separate from offline review. Test released numbers and all figures, investigate contradictory interpretations, then run the [reader procedure](../docs/AGENT_WORKFLOW.md). Store chart data, calculations, revisions and limitations beside the report. Rebuild from clean inputs and run automated checks on pull requests and main.
+
+## Coverage decision after the download audit
+
+The V4.1 temperature download repeatedly returned HTTP 503 during extraction. We used the full V4.0 release through 2024. We did not splice a 2025 value into the series. The primary rainfall comparison runs from 1961 through 2003 because those are the longest uninterrupted years for five eligible stations. The 1949–2020 extreme temperature panel includes ECCC estimates for missing daily data. The drought maps support a descriptive review for 2003–2025 with gaps in classification.
