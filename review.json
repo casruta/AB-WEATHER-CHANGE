@@ -1,0 +1,60 @@
+{
+  "decisions": {},
+  "reviewed_files": {
+    "README.md": "59dd94a21cd969a88fd2e75e43f37e8323b71178138b90c7a5e6a414c08b7fa7",
+    "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
+    "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
+    "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
+    "report/same_dates.csv": "6d1337916ffd30377bd2a8c049a29067cf1a4aae377a05ed7d1f3b020875dd71",
+    "report/sensitivity.csv": "e3f8874c2c50447eb8637878ba962e40b242da073f6e9bc052dc28aabdd39409",
+    "report/snow.csv": "71417d472f2903b42f32fa12023a2f22434e1d9a4ca5786683564de26e03c2b1",
+    "report/snowfall.png": "c5d36e2b1552ae99cc09c38055533968bed1755f3d05cc82ea6186e9277ceb34",
+    "report/temperature.csv": "78b87877154b27446f774a8f8a2748ac026dc297bb5516ca5373faa1ce59176b",
+    "report/temperature.png": "d995647c48cdd85ed2eb28d4c7d3db0e81baf36c774158e8cd94e2d05d691262",
+    "Clean Data/2026-12-06_eccc_sources.zip": "73119c19ed3b1304861805922e483fe6c90c553634f93310212a29da74013d6b",
+    "Clean Data/2026_eccc_sources.zip": "d5cae3c637dd2f96c0220a2a93dee8db2fe856c4211c3883d359f48bd85cfabe",
+    "Clean Data/2026_station_coverage.csv": "45f5ee1fd383c73ba994495cf31fcc2065294f4b3c17079a1506c995c6c8c7e1",
+    "Clean Data/airport_2025.csv": "fa8ea2a33b8d9005cd8fd3985c95e09dbfcc33f92a44c6652c802fd8904c1234",
+    "Clean Data/edmonton_weather_clean.csv": "e6e61894aaea024f8c462b6d16a8da7611cf253fd8e02f8c90d07fd7c424e076",
+    "Clean Data/history.zip": "4ef9f7ed8ac299ce712d997c1767be94e210f354b7fe44f753eef579b46be1ba",
+    "Data Analysis/plots/fig1_heatmap_mean_temp.png": "db47863baaa60afa61dd66b7386c2ec99976b0786c29232c3d6bc384c17e7a95",
+    "Data Analysis/plots/fig2_heatmap_precipitation.png": "252d01f6425411a7dd860d128f2dd6d13648888c90658c33ba2805cf4e5ea64f",
+    "Data Analysis/plots/fig3_heatmap_snow_on_ground.png": "66a3c5aacf82cc28c3b89f2ab56611cbc6c739605f9faef0739def595c68462a",
+    "Data Analysis/plots/fig4_annual_temp_trend.png": "aaab6292db2cb8b77c25cff3018da0094a872b05bf3136670731a213fdc90a38",
+    "Data Analysis/plots/fig5_extreme_cold_days.png": "293c26eef9bfbb2eacde49bcd2ad1402f4673aa709b947dd6972c8da6c105546",
+    "Data Analysis/plots/fig6_extreme_hot_days.png": "eadb122b8e3219325083530f1a6923e9328b154c3e5b70df43430798842e9e5b",
+    "Data Analysis/plots/fig7_freeze_thaw_cycles.png": "f93e0f2808a3cbd2a5ae470f0b0cad101da91e5dade838a9568fd6ed7ab72965",
+    "Data Analysis/plots/fig8_annual_temp_anomaly.png": "fe948e62f724a992861da3b9b3afe9270761794b337f5a4605ddf878adc21ee5",
+    "Data Analysis/plots/fig9_weather_year_to_date.png": "b57ec5062da4daf1441746b72911d393f975fa445b2a2ba7511b66cebd4806bc",
+    "Exploratory Data Analysis/2026_vs_baseline_by_station.csv": "041c326f690c0534b83e875d91c47afbb9ac0604acb29290a3f380196a1e526c",
+    "Exploratory Data Analysis/2026_vs_baseline_summary.csv": "34c76d8ac31a3114d57b1a5f531382779dcab63f82c4775226d6a5b88215a7bc",
+    "sources.csv": "75f693fb987e32709868671df3917a8e70dbde9d688b8fcbc49bf881ec99ed2a",
+    "claims.json": "3c54e7793f18158506f00e51f7efdae6440e90cb2bede91a6550fe6be1148673",
+    "headlines.txt": "be1a08ccc264388001719491f143c8b8a6102c49a28dd1a4d28bfee834c1825c",
+    "docs/methods.md": "1823868174af518f7e866d7e0afebc92069dce976fef40e06ae49562469aff38",
+    "weather_report.py": "87c02f64ba1cecb12646a1b13c5afeec031ed1aabdc8c75b9d567a917bda75ac",
+    "report_charts.py": "02958a00699e76ff85ff62b8a842ac0037d95bfea5b03efa21d1769e807637dc",
+    "refresh_weather.py": "eece089fe14c16d87552b92aedf27ade21c1fb07ae6d26c600b02d9a410182bc"
+  },
+  "editorial": {
+    "report_sha256": "59dd94a21cd969a88fd2e75e43f37e8323b71178138b90c7a5e6a414c08b7fa7",
+    "record": "report/reading.md",
+    "decision": "pass",
+    "figures": {
+      "report/snowfall.png": {
+        "data": "report/snow.csv",
+        "subject": "Edmonton International Airport",
+        "comparison": "March 2026 than in March 2025",
+        "unit": "cm",
+        "reading": "The reader found that March snowfall at Edmonton International Airport fell from 36.7 cm in 2025 to 19.2 cm in 2026."
+      },
+      "report/temperature.png": {
+        "data": "report/temperature.csv",
+        "subject": "Edmonton-area stations",
+        "comparison": "2000–2024 average for the same stations and calendar days",
+        "unit": "°C",
+        "reading": "The reader identified November 2026 as 4.70 °C above the matched 2000–2024 average."
+      }
+    }
+  }
+}

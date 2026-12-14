@@ -1,6 +1,6 @@
 # Edmonton Weather — Exploratory Data Analysis Summary
 
-This exploratory snapshot was generated in February 2026. See the [December 6 update](../README.md#2026-update-through-december-6) for refreshed observations, coverage, and matched comparisons. The 2026 CSVs in this folder reflect the newer release.
+This February 2026 snapshot predates corrections to the historical records. Use the [current report](../README.md) and the two 2026 comparison CSVs for updated results. Earlier charts and tables in this folder are archived for reference.
 
 **Source:** Environment Canada Daily Weather Records
 **Period:** January 1, 2000 – February 17, 2026

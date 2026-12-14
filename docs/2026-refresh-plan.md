@@ -1,5 +1,7 @@
 # Refresh the 2026 Edmonton weather and snowfall data
 
+This is the original December 6 plan. Follow the [current instructions](methods.md) to reproduce the December 13 release.
+
 The February 17, 2026 snapshot on `main` is the starting point. The first refresh covers January 1 through December 6, 2026, the latest completed Edmonton day at the time of the refresh. Report the latest observation date for each station and metric because ECCC releases and station coverage vary.
 
 Follow [the repository's agent guide](../AGENTS.md), adapted from the Alberta population and education spending project, and its [government-data analysis harness](data-analysis-harness.md). Apply the [Ponytail guide](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/AGENTS.md) by using one on-demand refresh script, the existing data format, and the existing pandas and Matplotlib analysis. Keep the station IDs in the script, retain the raw ECCC exports, and test the cases that can change a published result.
