@@ -1,0 +1,32 @@
+# Alberta climate evidence review
+
+We reviewed six primary outcomes and seven figures for the December 14, 2026 release. The [protocol](protocol.md) fixes the samples and outcomes. The [source index](../climate/sources.csv) links the ECCC products, Alberta boundary and Agriculture and Agri-Food Canada maps. The Edmonton update uses a [separate source register](../sources.csv).
+
+## Findings and uncertainty
+
+The [primary table](../climate/results/primary.csv) retains individual estimates, first and last decade means, annual direction counts, resampling results and adjusted probabilities. Each year gets equal weight. The slope is the fitted change per decade, using all annual values. It differs from subtracting two unusually warm or wet years. Station outcomes average the same sites each year. The five rain sites cannot represent northern Alberta.
+
+For the six two-sided tests we used a 5% family error rate and Holm adjustment. We fit a straight line and resampled its residuals in four-year blocks with wraparound, 1,999 times with seed 2026. The 95% limits subtract the upper and lower error quantiles from the estimated rate. These individual intervals are approximate. This assumes short-lived dependence and roughly stable residual variation. First-lag residual correlations range from −0.19 to 0.16. The ratio of late to early residual standard deviations ranges from 0.92 to 1.35. Tests with two-year and eight-year blocks give the same interval directions. Irregular extremes, longer persistence, changing coverage and model choice may increase uncertainty. Treat the counts as averages across sites. We did not estimate return periods or the probability of a future event.
+
+- **Temperature is robust over the observed record.** The raw probability is 0.0005, the smallest distinguishable in this run. The adjusted probability is 0.003. The median of all pairwise slopes gives 0.28 °C per decade. Omitting one year at a time gives 0.29 to 0.32 °C. Omitting a latitude band gives 0.28 to 0.32 °C. A more detailed provincial boundary changes the fitted slope by less than 0.001 °C per decade. The automated flag for sensitivity review is resolved here.
+- **The other five trends are inconclusive.** All five intervals include zero. For total precipitation, even the sign changes when a single year is omitted in some runs. Station 3081680 alone covers 1954–2019. Its rainfall intensity slope is positive, whereas the five-site slope is negative. Neither sample establishes a recent province-wide change. [Compare sample and period choices](../climate/results/sensitivity.csv).
+- **Drought coverage depends on the end year.** A line fitted through 2020 gives −8.11 percentage points per decade. Extending it to 2025 gives +7.42. Incomplete mapping and the influence of recent years rule out a firm trend claim. The largest monthly extent was about 93% in February 2024. An independent polygon calculation gave 92.55%, within 0.01 percentage points of the raster calculation.
+- **Seasonal, station and model comparisons are exploratory.** The quadratic acceleration estimate has an interval spanning zero. After adjustment for a linear time trend, annual temperature and precipitation were negatively associated. [Model assumptions](../docs/diagnostics.md) and [lag choices](../climate/results/models.csv) explain the limits. No tested model supports a claim about the cause of a specific event.
+
+In the [annual table](../climate/results/annual.csv), temp_anomaly_c and precip_mm describe Alberta. station_precip_mm describes the five rainfall sites. Temperature differences use 1961–1990 unless the heading identifies an alternative. Changing a fixed reference shifts the level and preserves the fitted slope. The [indicator table](../climate/results/indicators.csv) includes each season, station, region and geographic sample. In the sensitivity table, first10 and last10 use the first and last ten eligible observations even when years are missing.
+
+## Independent checks and reader review
+
+Separate agents reproduced all 924 monthly provincial temperature values and 901 precipitation values from the national archives. Independent checks matched the 215 rainfall station years, eight temperature members, 276 map hashes and six primary estimates. A separate calculation verified the intervals and adjusted probabilities. We caught a duplicate field name during development, separated station precipitation from the province and added a regression test. The [notebook](../climate.ipynb) provides a shorter independent calculation.
+
+Two fresh reader agents interpreted the figures and captions before seeing the surrounding report. We checked the charts at mobile width and the second reader reviewed images up to 700 by 450 pixels. These checks assess how agents interpreted the report. They are not a survey of Albertans.
+
+1. The reader distinguished 2024 being 1.69 °C above the reference from being 1.30 °C cooler than 2023. The provincial annual rows corroborate both readings.
+2. The reader compared 0.61 °C per decade in winter with 0.22 °C in summer. We clarified the seasonal dates and uncertainty in the precipitation bars.
+3. The reader interpreted the precipitation interval as allowing either direction. The primary table confirms the interval spans zero.
+4. The reader identified warming across Alberta and mixed precipitation patterns. We named the latitude bands and clarified that colour alone cannot establish local significance.
+5. The reader distinguished total rain from the average on days reaching 1 mm. The 2003 station average was 301.8 mm and the qualifying-day mean was 6.25 mm. We added rainy-day frequency and explained why averaging each station-year’s share differs from dividing pooled totals.
+6. The reader distinguished the hot and cold thresholds and the two scales. The first and last decades averaged 47.1 and 32.1 very cold days per site. We clarified the years retained by the check on estimated temperatures.
+7. The reader interpreted 56% as the 2023 mean of month-end mapped shares. The monthly record supports that interpretation and leaves location-specific duration unresolved.
+
+Both readers recognized long-term warming and the limits of the rainfall evidence. The final reader also distinguished the two-year airport comparison from the provincial trend. The [previous local review](../report/reading.md) covers the preserved [Edmonton report](../Edmonton.md).
