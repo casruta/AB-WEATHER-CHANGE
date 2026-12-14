@@ -1,0 +1,3 @@
+start,end,days,rain_mm,rain_days_ge1,rain_days_ge20,max_rain_mm,snow_cm,snow_days_gt0
+2025-01-01,2025-12-13,347,318.0,52,2,32.9,89.6,39
+2026-01-01,2026-12-13,347,457.3,50,8,45.9,81.4,41
