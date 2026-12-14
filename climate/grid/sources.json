@@ -1,0 +1,30 @@
+{
+  "ab.json": {
+    "source": "Government of Alberta, ATS v4.1 Alberta Provincial Boundary (0.001 degree tolerance)",
+    "url": "https://geospatial.alberta.ca/titan/rest/services/boundary/goa_administrative_area/MapServer/0/query?where=1%3D1&outSR=4326&maxAllowableOffset=0.001&f=geojson",
+    "retrieved": "2026-12-14",
+    "size": 30946,
+    "sha256": "dd77e322f77093c20bc17f162b2a216ca47f1c8ef53ce1acac6753b8f1315b9b"
+  },
+  "full.json": {
+    "source": "Government of Alberta, ATS v4.1 Alberta Provincial Boundary (full precision)",
+    "url": "https://geospatial.alberta.ca/titan/rest/services/boundary/goa_administrative_area/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+    "retrieved": "2026-12-14",
+    "size": 842411,
+    "sha256": "be3e5b7e6598e34971b39e7284d591871932f490dd920f258d488b0f124b56f7"
+  },
+  "tmean.tar.gz": {
+    "source": "Environment and Climate Change Canada, CanGridT mly V4 GA, monthly mean temperature anomalies, degrees Celsius, Jan 1948 through Dec 2024",
+    "url": "https://crd-data-donnees-rdc.ec.gc.ca/CDAS/products/CanGridTV4/CanGridTmean_mlyV4_GA.tar.gz",
+    "retrieved": "2026-12-14",
+    "size": 890530284,
+    "sha256": "89694af893d5fecba6ff2e2219a1425231a14db679581f07943a3395072b70ef"
+  },
+  "total.nc": {
+    "source": "Environment and Climate Change Canada, CanGridP mly V2, monthly total precipitation in millimetres, Dec 1948 through Dec 2023",
+    "url": "https://crd-data-donnees-rdc.ec.gc.ca/CDAS/products/CanGridP_V2/CanGridP_mlyV2_1948-2023.nc",
+    "retrieved": "2026-12-14",
+    "size": 2113147860,
+    "sha256": "cc51ea55bb791ad4bf6534fd966688a5dd95f67ab92b941c8c397e72cc7c5076"
+  }
+}
