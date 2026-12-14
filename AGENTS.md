@@ -18,3 +18,7 @@ Adapted from the [Alberta population and education spending agent guide](https:/
 - Follow the [government-data analysis harness](docs/data-analysis-harness.md) for presentation choices. Reuse the existing formats for data refreshes. For a new format or material redesign, agree on the audience and format first.
 - Diagnose failed checks and make focused corrections supported by the evidence. If a source conflict or coverage gap affects a claim, record it and withhold the affected claim. After fixing a failing check, run the applicable validation again.
 - Cite the official sources in the change summary and disclose remaining gaps. Before merging, have a reviewer confirm changed source values or methods against the original ECCC exports.
+
+## Applying the report checks
+
+Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/ebcffea7ec7f69a5c4b67c50eda9ed0d3a2a319d) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
