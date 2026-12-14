@@ -1,0 +1,106 @@
+[
+  {
+    "id": "snow",
+    "metric": "snowfall",
+    "geography": "Edmonton Intl A (50149)",
+    "unit": "cm",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "Jan 1 to Dec 13",
+    "period_basis": "matching calendar dates",
+    "years": [
+      2025,
+      2026
+    ],
+    "sources": [
+      "Clean Data/airport_2025.csv",
+      "Clean Data/2026_eccc_sources.zip#50149.csv"
+    ],
+    "observations": [
+      {
+        "metric": "snowfall",
+        "geography": "Edmonton Intl A (50149)",
+        "year": 2025,
+        "coverage": "Jan 1 to Dec 13",
+        "period_basis": "matching calendar dates",
+        "prices": "none",
+        "denominator": "none",
+        "unit": "cm",
+        "source": "Clean Data/airport_2025.csv",
+        "status": "observed",
+        "value": 89.6
+      },
+      {
+        "metric": "snowfall",
+        "geography": "Edmonton Intl A (50149)",
+        "year": 2026,
+        "coverage": "Jan 1 to Dec 13",
+        "period_basis": "matching calendar dates",
+        "prices": "none",
+        "denominator": "none",
+        "unit": "cm",
+        "source": "Clean Data/2026_eccc_sources.zip#50149.csv",
+        "status": "observed",
+        "value": 81.4
+      }
+    ],
+    "start": 89.6,
+    "end": 81.4,
+    "difference": -8.199999999999989,
+    "percent": -9.151785714285703,
+    "flags": [],
+    "headline": "Edmonton Intl A (50149), 2025–2026 (Jan 1 to Dec 13) | snowfall (cm) -9.2%"
+  },
+  {
+    "id": "positive",
+    "metric": "days with measurable snow",
+    "geography": "Edmonton Intl A (50149)",
+    "unit": "days",
+    "denominator": "none",
+    "prices": "none",
+    "coverage": "Jan 1 to Dec 13",
+    "period_basis": "matching calendar dates",
+    "years": [
+      2025,
+      2026
+    ],
+    "sources": [
+      "Clean Data/airport_2025.csv",
+      "Clean Data/2026_eccc_sources.zip#50149.csv"
+    ],
+    "observations": [
+      {
+        "metric": "days with measurable snow",
+        "geography": "Edmonton Intl A (50149)",
+        "year": 2025,
+        "coverage": "Jan 1 to Dec 13",
+        "period_basis": "matching calendar dates",
+        "prices": "none",
+        "denominator": "none",
+        "unit": "days",
+        "source": "Clean Data/airport_2025.csv",
+        "status": "observed",
+        "value": 39.0
+      },
+      {
+        "metric": "days with measurable snow",
+        "geography": "Edmonton Intl A (50149)",
+        "year": 2026,
+        "coverage": "Jan 1 to Dec 13",
+        "period_basis": "matching calendar dates",
+        "prices": "none",
+        "denominator": "none",
+        "unit": "days",
+        "source": "Clean Data/2026_eccc_sources.zip#50149.csv",
+        "status": "observed",
+        "value": 41.0
+      }
+    ],
+    "start": 39.0,
+    "end": 41.0,
+    "difference": 2.0,
+    "percent": 5.128205128205128,
+    "flags": [],
+    "headline": "Edmonton Intl A (50149), 2025–2026 (Jan 1 to Dec 13) | days with measurable snow (days) +5.1%"
+  }
+]
