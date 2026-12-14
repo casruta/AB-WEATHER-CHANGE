@@ -8,7 +8,6 @@ from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlencode
 from urllib.request import urlopen
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from zoneinfo import ZoneInfo
@@ -19,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 CLEAN = Path("Clean Data/edmonton_weather_clean.csv")
 EDA = Path("Exploratory Data Analysis")
-ECCC = "https://climate.weather.gc.ca/climate_data/bulk_data_e.html"
+ECCC = "https://dd.weather.gc.ca/today/climate/observations/daily/csv/AB"
 STATIONS = {
     "27214": ("EDMONTON BLATCHFORD", "3012209"),
     "27793": ("EDMONTON INTERNATIONAL CS", "3012206"),
@@ -45,11 +44,8 @@ COLUMNS = ["Station ID", "Station Name", "Date", *FIELDS]
 
 
 def export_url(station, year):
-    query = urlencode({
-        "format": "csv", "stationID": station, "Year": year,
-        "Month": 1, "Day": 1, "timeframe": 2,
-    })
-    return f"{ECCC}?{query}"
+    climate_id = STATIONS[station][1]
+    return f"{ECCC}/climate_daily_AB_{climate_id}_{year}_P1D.csv"
 
 
 def read_source_archive(path):
@@ -71,7 +67,9 @@ def write_source_archive(path, manifest, exports):
 
 
 def station_observations(contents, station, through):
-    source = pd.read_csv(BytesIO(contents), dtype=str, keep_default_na=False)
+    # Datamart sends Latin-1 headers. Earlier bulk downloads used UTF-8.
+    encoding = "utf-8-sig" if b"\xc2\xb0" in contents or contents.startswith(b"\xef\xbb\xbf") else "latin1"
+    source = pd.read_csv(BytesIO(contents), dtype=str, keep_default_na=False, encoding=encoding)
     name, climate_id = STATIONS[station]
     required = {"Station Name", "Climate ID", "Date/Time", "Data Quality"}
     required.update(column for pair in FIELDS.values() for column in pair)
@@ -224,7 +222,7 @@ def main():
         "exports": {},
     }
     for station, (name, climate_id) in STATIONS.items():
-        url = export_url(station, through.year)
+        url = manifest["exports"][station]["url"] if manifest else export_url(station, through.year)
         if station not in exports:
             with urlopen(url, timeout=45) as download:
                 exports[station] = download.read()
