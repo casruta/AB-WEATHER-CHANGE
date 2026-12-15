@@ -122,7 +122,7 @@ def decade_temperature(calendar, rolling):
     bars = top.bar([f'{y}s' for y in calendar.start_year], changes, width=.61,
                    color=np.where(changes > 0, RUST, NAVY))
     centres = [bar.get_x() + bar.get_width()/2 for bar in bars]
-    labels = aligned_values(top, centres, changes, offset=24)
+    labels = aligned_values(top, centres, changes)
     years, delta = observations(rolling.rename(columns={'end_year': 'year'}), 'alberta_change_c')
     bottom.bar(years, delta, color=np.where(delta > 0, RUST, NAVY), width=.86)
     timeline(bottom, years)

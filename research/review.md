@@ -69,3 +69,5 @@ After the label spacing change, a reader correctly identified all six signed cha
 ## Aligned decade values
 
 A reader checked the 375 px export with the six values under the decades. They read the 1980s increase as +0.84 °C and identified the 1950s as the first comparison period. We named both periods for the first and last bars in the caption. The moving series has a linked table for exact values. A separate check reproduced the annual and decade comparisons from the grid and station data.
+
+Edmonton snowfall and temperature values now share a right-hand column. The label checks passed with the publication fonts and the fallback fonts. We inspected the aligned rows at 375 pixels wide.
