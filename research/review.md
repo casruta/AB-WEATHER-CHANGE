@@ -51,3 +51,9 @@ A reader saw the captions and both 370-pixel images in isolation. The reader dis
 - The 1980s averaged 0.84 °C warmer than the 1970s.
 
 The small axis labels require more effort to read on a phone. The full images and exact values are available through the README.
+
+## Velocity dashboard layout review
+
+The revised images keep the cream paper, navy and rust accents, Inter labels and JetBrains Mono metadata. The first panel now shows the comparison used in the cards. The moving comparisons precede the calendar comparisons. The source values and periods are unchanged.
+
+A fresh reader saw the captions and both images at 375 pixels wide. They correctly distinguished the eight-station series from the Alberta changes and the 43 warmer rolling periods from the six warmer calendar comparisons. An independent check confirmed the values. The reader flagged the two early station means below zero. Both are negative in the source, so we extended the labelled axis to −2 °C and checked the image again. Use the linked annual values for individual years that are hard to pick out at phone width.

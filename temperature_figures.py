@@ -18,15 +18,17 @@ class Panel:
     def __init__(self, height, title, subtitle, stats):
         self.h = height
         self.fig = plt.figure(figsize=(6.4, height/100), layout='none', facecolor=PAPER)
-        self.text(22, 32, title, 25, bold=True)
+        self.text(22, 32, title, 26, bold=True)
+        self.section_number = 0
         self.text(22, 63, subtitle, 15, GREY)
-        self.box(22, 90, 596, 87, NAVY)
-        for i, (label, number) in enumerate(stats):
-            x = 38 + 199*i
-            if i:
-                self.box(x-16, 105, 1, 57, '#7891B2')
-            self.text(x, 114, label, 14, PAPER)
-            self.text(x, 149, number, 26, PAPER, bold=True)
+        for i, (label, number, detail, accent) in enumerate(stats):
+            x = 22 + 202*i
+            self.box(x, 88, 192, 106, RULE)
+            self.box(x+1, 89, 190, 104, PAPER)
+            self.box(x, 88, 192, 4, accent)
+            self.text(x+12, 111, label, 15, bold=True)
+            self.text(x+12, 143, number, 30, accent, bold=True)
+            self.text(x+12, 177, detail, 14, GREY)
 
     def text(self, x, y, label, size=15, color=INK, bold=False, **kw):
         self.fig.text(x/640, 1-y/self.h, label, va='center', fontsize=size*.72,
@@ -37,7 +39,9 @@ class Panel:
                                       transform=self.fig.transFigure, fc=color, ec='none'))
 
     def section(self, y, title, note):
-        self.text(22, y, title, 19, bold=True)
+        self.section_number += 1
+        self.text(22, y, f'{self.section_number:02}', 16, NAVY, family='monospace')
+        self.text(54, y, title, 19, bold=True)
         self.text(22, y+26, note, 15, GREY)
 
     def axes(self, y, height, ticks):
@@ -46,7 +50,7 @@ class Panel:
         ax.set_axisbelow(True)
         ax.grid(False)
         ax.grid(axis='y', color=RULE, lw=.65)
-        ax.tick_params(length=0, pad=6, labelsize=10.2, colors=GREY)
+        ax.tick_params(length=0, pad=6, labelsize=10.8, colors=GREY)
         ax.set_yticks(ticks)
         ax.axhline(0, lw=.9, color=GREY)
         return ax
@@ -55,7 +59,7 @@ class Panel:
         self.box(22, self.h-46, 596, 1, RULE)
         self.text(22, self.h-23, 'Source  ·  ECCC  ·  '+source,
                   15, GREY, family='monospace')
-        self.fig.savefig(path, dpi=240, facecolor=PAPER)
+        self.fig.savefig(path, facecolor=PAPER)
         plt.close(self.fig)
 
 
@@ -63,66 +67,72 @@ def annual(data, out):
     sites = data.dropna(subset=['stations_mean_c'])
     diff = data.dropna(subset=['alberta_change_c'])
     changes = diff.alberta_change_c
-    p = Panel(745, 'Alberta temperatures by year',
-              'Provincial changes compared with the year before',
-              [('Warmer years', str((changes>0).sum())), ('Cooler years', str((changes<0).sum())),
-               (f'Change in {diff.year.iloc[-1]}', signed(changes.iloc[-1])+' °C')])
-    p.section(210, 'Annual change across Alberta (°C)',
-              'Rust bars show warmer years. Navy bars show cooler years.')
-    ax = p.axes(262, 149, [-4,-2,0,2,4])
+    p = Panel(770, 'Alberta temperatures by year',
+              f'{len(diff)} year-to-year comparisons across Alberta, {diff.year.min()-1}–{diff.year.max()}',
+              [('Warmer years', str((changes>0).sum()), 'Above prior year', RUST),
+               ('Cooler years', str((changes<0).sum()), 'Below prior year', NAVY),
+               ('Latest change', signed(changes.iloc[-1])+' °C',
+                f'{diff.year.iloc[-1]} vs. {diff.year.iloc[-2]}', RUST if changes.iloc[-1]>0 else NAVY)])
+    p.section(230, 'Annual change across Alberta (°C)',
+              'Each bar compares one year with the year before. Below zero means cooler.')
+    ax = p.axes(286, 149, [-4,-2,0,2,4])
     ax.bar(diff.year, changes, width=.8, color=np.where(changes>0, RUST, NAVY))
     ax.set_xticks([diff.year.min(),1960,1970,1980,1990,2000,2010,diff.year.max()])
     ax.set_ylim(min(-4.5,changes.min()-.3), max(4.5,changes.max()+.3))
     ax.set_xlim(diff.year.min()-1, diff.year.max()+1)
-    p.box(22, 457, 596, 1, RULE)
-    p.section(487, 'Average temperature at eight stations (°C)',
-              'Sites have equal weight. The dashed line is a trailing ten-year mean.')
-    ax = p.axes(543, 112, [0,2,4,6])
+    p.box(22, 481, 596, 1, RULE)
+    p.section(511, 'Average temperature at eight stations (°C)',
+              'Each site has equal weight. The dashed line is a ten-year moving average.')
+    ax = p.axes(567, 112, [-2,0,2,4,6])
     ax.plot(sites.year, sites.stations_mean_c, color=NAVY, lw=1.4)
-    ax.plot(sites.year, sites.stations_mean_c.rolling(10).mean(), color=RUST, ls='--', lw=2)
+    ax.plot(sites.year, sites.stations_mean_c.rolling(10).mean(), color=INK, ls='--', lw=2)
     ax.set_xticks([sites.year.min(),1960,1970,1980,1990,2000,2010,sites.year.max()])
-    ax.set_ylim(min(-.6,sites.stations_mean_c.min()-.3), max(6,sites.stations_mean_c.max()+.3))
+    ax.set_ylim(min(-2,sites.stations_mean_c.min()-.3), max(6,sites.stations_mean_c.max()+.3))
     ax.set_xlim(sites.year.min(), sites.year.max())
     p.finish(out/'years.png', 'CanGridT and CanHomT')
 
 
 def decades(data, rolling, seasons, out):
     delta = rolling.alberta_change_c
-    p = Panel(1010, 'How Alberta changed by decade',
-              f'{len(delta)} comparisons of consecutive ten-year averages across Alberta',
-              [('Warmer periods', str((delta>0).sum())), ('Cooler periods', str((delta<0).sum())),
-               (f'{rolling.start_year.iloc[-1]}–{rolling.end_year.iloc[-1]} change', signed(delta.iloc[-1])+' °C')])
-    p.section(210, 'Calendar decades (°C)',
-              'Each bar compares the decade shown with the previous decade.')
-    ax = p.axes(265, 125, [0,.5,1])
-    labels = [f'{y}s' for y in data.start_year]
-    bars = ax.bar(labels, data.alberta_change_c, width=.61,
-                  color=np.where(data.alberta_change_c>0, RUST, NAVY))
-    ax.bar_label(bars, labels=[signed(v) for v in data.alberta_change_c],
-                 padding=3, fontsize=10.8, weight='bold')
-    ax.set_ylim(min(0, data.alberta_change_c.min()-.22), max(1.08, data.alberta_change_c.max()+.22))
-    p.box(22, 437, 596, 1, RULE)
-    p.section(465, 'Moving the dates one year at a time (°C)',
-              'Each year marks the end of the later decade. Below zero means cooler.')
-    ax = p.axes(518, 120, [-.5,0,.5,1])
+    last = rolling.iloc[-1]
+    p = Panel(1040, 'Alberta temperature by decade',
+              f'{len(delta)} rolling comparisons of ten-year averages, {rolling.prior_start_year.min()}–{last.end_year:.0f}',
+              [('Warmer periods', str((delta>0).sum()), 'Above prior decade', RUST),
+               ('Cooler periods', str((delta<0).sum()), 'Below prior decade', NAVY),
+               (f'{last.start_year:.0f}–{last.end_year:.0f}', signed(delta.iloc[-1])+' °C',
+                f'vs. {last.prior_start_year:.0f}–{last.prior_end_year:.0f}', RUST if delta.iloc[-1]>0 else NAVY)])
+    p.section(230, 'Rolling ten-year change (°C)',
+              'Each year ends a ten-year period. Compare it with the previous ten years.')
+    ax = p.axes(285, 120, [-.5,0,.5,1])
     x = rolling.end_year.to_numpy()
     for positive, color in [(True,RUST),(False,NAVY)]:
         ax.fill_between(x, delta, 0, where=(delta>=0)==positive, interpolate=True, color=color)
     ax.plot(x, delta, color=INK, lw=.7)
     ax.set_xticks([x[0],1980,1990,2000,2010,x[-1]])
     ax.set_xlim(x[0],x[-1])
-    p.box(22, 685, 596, 1, RULE)
-    p.section(715, 'Seasonal change from the previous decade (°C)',
+    p.box(22, 450, 596, 1, RULE)
+    p.section(480, 'Calendar decades (°C)',
+              'Each bar compares the decade shown with the previous calendar decade.')
+    ax = p.axes(540, 125, [0,.5,1])
+    labels = [f'{y}s' for y in data.start_year]
+    bars = ax.bar(labels, data.alberta_change_c, width=.61,
+                  color=np.where(data.alberta_change_c>0, RUST, NAVY))
+    ax.bar_label(bars, labels=[signed(v) for v in data.alberta_change_c],
+                 padding=3, fontsize=10.8, weight='bold')
+    ax.set_ylim(min(0, data.alberta_change_c.min()-.22), max(1.08, data.alberta_change_c.max()+.22))
+    p.box(22, 712, 596, 1, RULE)
+    p.section(742, 'Seasonal change from the previous decade (°C)',
               'Darker cells show larger changes. Winter starts the previous December.')
-    scale = LinearSegmentedColormap.from_list('change', [NAVY, '#E8E2D7', RUST])
+    scale = LinearSegmentedColormap.from_list('change', [NAVY, PAPER, RUST])
     matrix = seasons.pivot(index='season', columns='start_year', values='alberta_change_c')
+    extent = matrix.abs().max().max() or 1
     for i, label in enumerate(labels):
-        p.text(151+84*i, 782, label, 14, bold=True, ha='center')
+        p.text(151+84*i, 812, label, 14, bold=True, ha='center')
     for j, season in enumerate(['winter','spring','summer','autumn']):
-        y = 814+40*j
+        y = 844+40*j
         p.text(22, y, season.title(), 15, bold=True)
         for i, v in enumerate(matrix.loc[season]):
-            color = scale(.5+.5*v/matrix.abs().max().max())
+            color = scale(.5+.5*v/extent)
             rgb = np.array(color[:3])
             luminance = (((rgb+.055)/1.055)**2.4) @ [.2126,.7152,.0722]
             p.box(110+84*i,y-19,82,38,color)
