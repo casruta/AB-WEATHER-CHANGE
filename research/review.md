@@ -71,3 +71,15 @@ After the label spacing change, a reader correctly identified all six signed cha
 A reader checked the 375 px export with the six values under the decades. They read the 1980s increase as +0.84 °C and identified the 1950s as the first comparison period. We named both periods for the first and last bars in the caption. The moving series has a linked table for exact values. A separate check reproduced the annual and decade comparisons from the grid and station data.
 
 Edmonton snowfall and temperature values now share a right-hand column. The label checks passed with the publication fonts and the fallback fonts. We inspected the aligned rows at 375 pixels wide.
+
+## First sentences of the provincial report
+
+An independent reviewer who knew the earlier report read only the [numbered openings](../review/openings.txt) of this revision. The first reading was:
+
+> Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024, with an approximate 95% interval of 0.23–0.39 °C per decade. Winter warmed faster than summer. Total precipitation had no clear provincial trend from 1949 to 2023. Five older station records cannot establish a recent province-wide rainfall trend, and the estimated drought trend changed direction when the end year changed. Warming was the only finding to pass the joint statistical check.
+
+The reviewer flagged three risks. Line 56 now identifies overlapping comparisons of consecutive ten-year periods. Line 148 names the 2026 observation window. Line 152 distinguishes the six main climate indicators from the six calendar-decade comparisons. The reviewer confirmed that the revisions resolved all three concerns and gave this reading:
+
+> Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024, with winter warming faster than summer. Temperatures rose in 43 of 58 overlapping comparisons of consecutive ten-year periods. Provincial precipitation showed no clear trend from 1949 to 2023. The five rainfall stations cannot establish a recent provincial trend, and the drought trend depends on the end year. Only the rise in average temperature passed the statistical check across six main climate indicators.
+
+The [primary results](../climate/results/primary.csv) support the two provincial estimates and the restriction to five rainfall stations. The [protocol](protocol.md) defines the six tests. The [decade](../climate/results/temperature_decades.csv) and [moving](../climate/results/temperature_rolling.csv) tables confirm the fixed range and the 43 increases and 15 decreases. The [local data](../report/periods.csv) confirm the 2026 window. The revised captions describe the same nine figures and the data links are unchanged.
