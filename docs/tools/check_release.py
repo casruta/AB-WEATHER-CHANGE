@@ -24,8 +24,10 @@ def check(root, expected, *, previous=None):
             if not decisions['decisions'].get(item['id'], {}).get(flag, '').strip():
                 raise ValueError(f"Unresolved {item['id']}: {flag}")
     files = decisions['reviewed_files']
-    if not files or fingerprints(root, files) != files:
-        raise ValueError("Reviewed files changed. Inspect the diff before renewing review.")
+    actual = fingerprints(root, files)
+    changed = [path for path in files if actual[path] != files[path]]
+    if not files or changed:
+        raise ValueError(f"Reviewed files changed. Inspect the diff before renewing review. {changed}")
     check_editorial(root, decisions)
 
 
