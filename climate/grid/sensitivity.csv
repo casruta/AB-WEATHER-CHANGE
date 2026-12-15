@@ -1,0 +1,7 @@
+region,temp_c_decade,precip_mm_decade
+Alberta,0.307491,-0.522186
+North,0.352421,4.154654
+Central,0.290959,-1.759914
+South,0.263231,-5.675629
+full_boundary,0.307502,-0.521272
+equal_cells,0.306228,-0.663111

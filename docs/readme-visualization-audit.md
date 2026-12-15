@@ -1,6 +1,6 @@
-# README visualization audit through December 6, 2026
+# README visualization audit through December 13, 2026
 
-The audit covers the 22 images embedded in the previous README and the per-station image referenced by filename. The current views use the checked-in January 1–December 6 ECCC snapshot. The 2000–2024 comparison window uses the four long-running stations and matches available station dates where applicable.
+The audit covers the 22 images embedded in the previous README and the per-station image referenced by filename. The current views use the checked-in January 1–December 13 ECCC snapshot. The 2000–2024 comparison window uses the four long-running stations and matches available station dates where applicable.
 
 The earlier images are held in the [exploratory record](../Exploratory%20Data%20Analysis/EDA_Summary.md). The active figures are reproduced by `Data Analysis/data_analysis.py`.
 
@@ -21,11 +21,11 @@ Earlier exploratory files are in `Exploratory Data Analysis/`. Active files are 
 | `fig10_2025_vs_baseline_snowfall.png` | `fig11_2026_snowfall_and_depth.png` | Show 2026 regional matched snowfall where the observations exist. |
 | `fig11_2025_vs_baseline_snow_on_ground.png` | `fig11_2026_snowfall_and_depth.png` | Compare the current snow depth with the matched historical days. |
 | `fig12_annual_temp_context.png` | `fig4_annual_temp_trend.png`, `fig8_annual_temp_anomaly.png` and the year-to-date table | Compare completed years in the annual charts and compare 2026 on the matched year-to-date window. |
-| `fig13_2026_daily_mean_temp.png` | `fig10_2026_matched_weather.png` | Extend the daily temperature comparison from February 17 to December 6. |
+| `fig13_2026_daily_mean_temp.png` | `fig10_2026_matched_weather.png` | Extend the daily temperature comparison from February 17 to December 13. |
 | `fig14_2026_monthly_all_metrics.png` | `fig10_2026_matched_weather.png`, `fig11_2026_snowfall_and_depth.png` | Extend the matched temperature, precipitation, snowfall, and snow-depth views. |
 | `fig15_2026_daily_snow.png` | `fig9_weather_year_to_date.png`, `fig11_2026_snowfall_and_depth.png` | Show the airport's full daily snowfall series and the daily matched regional snow depth. |
 | `fig16_2026_per_station.png` | `fig12_2026_station_comparison.png` | Extend the station comparisons and label their matched day counts. |
-| `fig1_heatmap_mean_temp.png` | `fig1_heatmap_mean_temp.png` | Verify the mean for every available year and month. December 2026 covers six days. |
+| `fig1_heatmap_mean_temp.png` | `fig1_heatmap_mean_temp.png` | Verify the mean for every available year and month. December 2026 covers thirteen days. |
 | `fig2_heatmap_precipitation.png` | `fig2_heatmap_precipitation.png` | Verify the daily sums for complete months and the markers for incomplete months. Keep June's verified extreme on the full scale. |
 | `fig3_heatmap_snow_on_ground.png` | `fig3_heatmap_snow_on_ground.png` | Verify the daily averaging and coverage for each month. |
 | `fig4_annual_temp_trend.png` | `fig4_annual_temp_trend.png` | Verify the completed-year averages and the 2000–2024 regression. |
@@ -40,7 +40,11 @@ Earlier exploratory files are in `Exploratory Data Analysis/`. Active files are 
 - The [monthly](../Exploratory%20Data%20Analysis/2026_vs_baseline_summary.csv) and [per-station](../Exploratory%20Data%20Analysis/2026_vs_baseline_by_station.csv) tables give the exact matched monthly numbers, units, report counts, and date windows. Daily matched views use only station-calendar days with both a 2026 observation and an available reference value.
 - The [coverage table](../Clean%20Data/2026_station_coverage.csv) records station identities, reporting dates, observation counts, and traces. Late-year four-station snowfall is unavailable. Airport snowfall uses station 50149.
 - The [year-to-date summary](../Data%20Analysis/plots/2026_year_to_date_summary.csv) compares the same available station and calendar-day pairs across 2000–2024, 2025, and 2026. Average the matched stations for each date, then compute the mean or apply the daily thresholds. The baseline averages each year's result. The observed 2026 column uses all dates with observations.
-- The December 1–6 matched mean temperature is −3.61 °C versus −9.01 °C over 17 station-days. December 2026 remains incomplete in the precipitation heatmap. The [archived analysis](../Exploratory%20Data%20Analysis/EDA_Summary.md) shows the earlier February 1–17 comparison under its original dates. The current February comparison uses the completed month.
+- The December 1–13 matched mean temperature is −2.88 °C versus −8.93 °C over 38 station-days. December 2026 remains incomplete in the precipitation heatmap. The [archived analysis](../Exploratory%20Data%20Analysis/EDA_Summary.md) shows the earlier February 1–17 comparison under its original dates. The current February comparison uses the completed month.
 - The [outlier review](2026-outlier-audit.md) records station and month screening, checks against the original observations, and the coverage test for the 240.71 mm June precipitation total.
 
 Apply [Chart Doctor's Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) when reviewing the plots at README width. Check direct labels and units, marked gaps, partial windows, and full scales for verified extremes. Confirm all figures and numerical text against shared inputs before publishing.
+
+The observed year-to-date mean of 5.60 °C gives each day equal weight. The [Edmonton report](../Edmonton.md) gives each available station reading equal weight for its 5.33 °C mean. The matched columns here restrict the calculation to the same station and day pairs in all years.
+
+The [annual values](../Data%20Analysis/plots/annual_temperature_references.csv) give both comparisons in °C. Figure 8 uses 2000 for the single-year comparison. The longer reference uses the mean of the 25 annual means from 2000 through 2024.

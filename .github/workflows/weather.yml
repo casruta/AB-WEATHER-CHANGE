@@ -1,0 +1,45 @@
+name: Verify research report
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Reproduce data and check README
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the proposed report
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install the pinned analysis packages
+        run: python -m pip install -r requirements.txt
+      - name: Verify sources, comparisons and editorial review
+        run: |
+          python -B -m unittest discover -v
+          python -B docs/tools/check_release.py
+          python -B check_climate.py
+          python -B weather_report.py
+      - name: Rebuild the station tables and render the figures
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python -B refresh_weather.py --source-archive "Clean Data/2026_eccc_sources.zip" --history-archive "Clean Data/history.zip" --output-dir /tmp/weather
+          for file in "Clean Data/edmonton_weather_clean.csv" "Clean Data/2026_station_coverage.csv" "Exploratory Data Analysis"/2026*.csv; do
+            cmp "$file" "/tmp/weather/$file"
+          done
+          python -B report_charts.py --output /tmp/weather/report
+          python -B "Data Analysis/data_analysis.py" --output-dir /tmp/edmonton-weather-plots

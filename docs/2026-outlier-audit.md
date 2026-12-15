@@ -1,6 +1,6 @@
-# Outlier review through December 6, 2026
+# Outlier review through December 13, 2026
 
-The review checked all 1,799 station-days from six Edmonton-area stations against the values and flags in the original ECCC exports. All six fresh downloads also matched the SHA-256 hashes in the archive manifest. The checks found no temperatures out of order or negative accumulation or depth readings in the 2026 snapshot or in the 2000–2024 reference data. [Archived ECCC exports](../Clean%20Data/2026_eccc_sources.zip)
+The review checked all 1,834 station-days from six Edmonton-area stations against the values and flags in the original ECCC exports. The archive reader verified the six exports against the manifest. The checks found no temperatures out of order or negative accumulation or depth readings in the 2026 snapshot or in the 2000–2024 reference data. [Archived ECCC exports](../Clean%20Data/2026_eccc_sources.zip)
 
 ## Screening and disposition
 
@@ -8,7 +8,7 @@ The review checked all 1,799 station-days from six Edmonton-area stations agains
 - Use percentiles with at least 100 historical readings in the group. For groups with fewer, check the source for all reported daily values and record the largest current positive value for each affected station, metric, and month. The CSV records the sample size, applicable limit, original ECCC flag, and available adjacent-day and peer-station observations for each daily entry.
 - Retain and distinguish unavailable values, measured zero, and trace readings. The 0.1 mm rainfall entry at Edmonton Intl A on February 1 carries ECCC's `L` flag for uncertain occurrence. It remains 0.1 mm with that flag in the audit. The original day-quality marker on 111 Edmonton Stony Plain UA station-days is preserved as supplied. [ECCC technical documentation](https://climate.weather.gc.ca/doc/Technical_Documentation.pdf#page=25)
 
-The audit contains 127 daily readings beyond the percentile limits, 25 maximum readings from sparse reference groups, one uncertain-occurrence flag, and one unusually high monthly precipitation total. Comparing the records with the source supported retaining the reported observations. The review required zero source corrections or exclusions.
+The audit contains 128 daily readings beyond the percentile limits, 25 maximum readings from sparse reference groups, one uncertain-occurrence flag, and one unusually high monthly precipitation total. Comparing the records with the source supported retaining the reported observations. The review required zero source corrections or exclusions.
 
 ## June precipitation
 

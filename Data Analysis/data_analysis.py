@@ -423,17 +423,6 @@ def plot_annual_temp_anomaly(daily: pd.DataFrame) -> None:
     ax.bar(anomaly.index, anomaly.values, color=colors, zorder=2)
     ax.axhline(0, color=LIGHT_TEXT, linewidth=1.2, zorder=3)
 
-    # Label the two most extreme years
-    ax.margins(y=0.12)
-    for year in [anomaly.idxmax(), anomaly.idxmin()]:
-        val = anomaly[year]
-        ax.annotate(
-            f"{year}\n{val:+.2f}°",
-            xy=(year, val),
-            xytext=(0, 5 if val >= 0 else -5), textcoords="offset points",
-            ha="center", va="bottom" if val >= 0 else "top", fontsize=9, color=LIGHT_TEXT,
-        )
-
     ax.set_xlabel("Year", fontsize=12)
     ax.set_ylabel(f"Difference from {reference_year} (°C)", fontsize=12)
     ax.set_title(
@@ -811,6 +800,13 @@ def main() -> None:
     plot_extreme_hot_days(completed)
     plot_freeze_thaw_cycles(completed)
     plot_annual_temp_anomaly(completed)
+    annual = completed.groupby(completed["Date"].dt.year)["Mean Temperature (C)"].mean()
+    pd.DataFrame({
+        "annual_mean_c": annual,
+        "difference_from_2000_c": annual - annual.loc[2000],
+        "difference_from_2000_2024_c": annual - annual.loc[list(BASELINE_YEARS)].mean(),
+    }).to_csv(os.path.join(PLOTS_DIR, "annual_temperature_references.csv"),
+              index_label="Year", float_format="%.6f")
 
     year = raw["Year"].max()
     comparison_dir = os.path.join(os.path.dirname(DATA_PATH), "..", "Exploratory Data Analysis")

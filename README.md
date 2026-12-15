@@ -1,108 +1,104 @@
-# Edmonton Weather Analysis
+# Is Alberta getting warmer, and is it getting wetter?
 
-Six Edmonton-area stations report in the 2026 snapshot, which runs from **January 1 through December 6**. The four long-running stations provide the matched 2026 comparisons with the **2000–2024** baseline.
+**Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024.** The warming was strongest in winter. Across 76 year-to-year comparisons, Alberta was warmer 37 times and cooler 39 times.
 
-## 2026 update through December 6
+**We found no clear long-term increase or decrease in Alberta’s total precipitation from 1949 to 2023.** That measure includes water from snow. The records that separate rain from snow cover fewer places and years, so they cannot settle whether the whole province gets more rain today.
 
-- **Edmonton Intl A recorded 77.8 cm of new snowfall** across all 340 days, including 38 trace days. The latest measurable snowfall was 1.6 cm on December 1. The station reported 1 cm of snow on the ground on December 6.
-- **December 1–6 was 5.40 °C warmer than the matched baseline.** The mean was −3.61 °C versus −9.01 °C across 17 matched station-days from three stations.
-- **December 1–6 snow depth averaged 0.56 cm** versus 9.48 cm on the matched baseline days. The four long-running stations have a gap in fresh snowfall after July 14. The airport's snowfall series has its own station coverage.
-- **June total precipitation reached 240.71 mm.** The heatmap sums the regional daily means from all 30 dates. The outlier review checked contributing observations and station coverage.
+[Explore the calculations](climate.ipynb) · [Check the six main findings](climate/results/primary.csv) · [Read the Edmonton update](#what-happened-in-edmonton-in-2026)
 
-![Three charts showing Edmonton-area daily mean temperature, airport snowfall, and monthly temperature departures through December 6, 2026](Data%20Analysis/plots/fig9_weather_year_to_date.png)
+## How can Alberta warm when so many years were cooler?
 
-The top panel averages readings from the long-running stations reporting on each day. The middle panel shows daily new snowfall at Edmonton Intl A. The bottom panel compares temperature using matched stations and calendar dates. See the [station coverage](Clean%20Data/2026_station_coverage.csv) and [matched monthly values](Exploratory%20Data%20Analysis/2026_vs_baseline_summary.csv).
+The size of each change matters. A large rise can outweigh several small declines. Across Alberta, the first ten years of the record averaged 0.84 °C below the 1961–1990 average. The last ten averaged 1.36 °C above it.
 
-## How 2026 compared with the baseline
+![An upward trend in Alberta temperatures spans years with both increases and decreases.](climate/figures/annual.png)
 
-![Matched 2026 daily and monthly weather comparisons with the 2000–2024 baseline](Data%20Analysis/plots/fig10_2026_matched_weather.png)
+**Figure 1. Alberta warmed over the long term even though 39 of 76 years were cooler than the year before.** The upper line shows how much warmer or cooler each year from 1948 to 2024 was than Alberta’s 1961–1990 average. The lower bars show the change from the previous year in °C. In 2024, Alberta was 1.69 °C above the historical average and 1.30 °C cooler than in 2023. Zero means a match with the comparison in each panel. [Annual temperatures and changes](climate/results/annual.csv)
 
-The comparison uses the same station and calendar day in the baseline. The December panel covers December 1–6. Temperatures and temperature differences use °C. Daily total precipitation is measured in millimetres of liquid equivalent.
+The estimated warming rate has an approximate 95% interval of **0.23 to 0.39 °C per decade**. Starting in 1970, 1990, 2000 or 2010 still gives a positive trend. The analysis does not establish whether warming is accelerating. [Alternative periods](climate/results/sensitivity.csv) · [Acceleration estimates](climate/results/models.csv)
 
-### Snowfall and snow depth
+## Which seasons changed the most?
 
-![2026 airport snowfall and matched snow measurements for the long-running stations](Data%20Analysis/plots/fig11_2026_snowfall_and_depth.png)
+![Alberta winters warmed faster than summers. Seasonal precipitation estimates differ in direction.](climate/figures/seasons.png)
 
-The airport snowfall series measures new snow at a single station. Stony Plain UA supplies the matched 2026 snowfall readings in the long-running network. Snow on the ground measures depth in centimetres. The [coverage table](Clean%20Data/2026_station_coverage.csv) lists the latest observations, reporting days, and trace counts.
+**Figure 2. Alberta’s winters warmed by about 0.61 °C per decade, compared with 0.22 °C in summer.** Each bar estimates how much the seasonal average temperature or total precipitation changed per decade. Temperatures cover 1948–2024, with winters starting in 1949. Precipitation covers 1949–2023 in millimetres (mm) of water. Winter includes the previous December, so the four seasons together run from December to November. A negative number means a decrease. The seasonal bars show estimates only. Small changes in precipitation could reflect ordinary variation between years. [Seasonal observations](climate/grid/seasonal.csv) · [Estimated changes](climate/results/indicators.csv)
 
-### Station comparisons
+## Does Alberta get more precipitation now?
 
-![Monthly temperature and snow depth differences by long-running Edmonton-area station in 2026](Data%20Analysis/plots/fig12_2026_station_comparison.png)
+![Alberta’s annual precipitation varied widely around a nearly flat fitted line.](climate/figures/precipitation.png)
 
-Each station is compared with its own earlier readings on matching dates. The [station-level values and matched day counts](Exploratory%20Data%20Analysis/2026_vs_baseline_by_station.csv) show where a comparison is available.
+**Figure 3. Alberta’s annual precipitation varied considerably from 1949 to 2023.** The solid line shows each year’s total in millimetres (mm), including the water in snow. The dashed line estimates a decrease of 0.52 mm per decade. The approximate 95% interval runs from a decrease of 5.00 mm to an increase of 3.64 mm per decade. Both directions remain plausible. [Annual provincial observations](climate/grid/annual.csv) · [Trend estimates](climate/results/primary.csv)
 
-## Year-to-date and long-term context
+Warmer years tended to be drier. After accounting for the passage of time, a year that was 1 °C warmer was associated with about 12 mm less precipitation on average. This relationship between individual years cannot tell us what caused the difference or how much rain will fall in the future. [Analysis of overlapping years](docs/diagnostics.md)
 
-| January 1–December 6 | 2026 observed | 2026 matched | 2025 matched | 2000–2024 matched mean |
-| --- | ---: | ---: | ---: | ---: |
-| Mean temperature | 5.76 °C | 5.84 °C | 6.12 °C | 4.83 °C |
-| Days with mean below −20 °C | 5 | 5 | 15 | 9.48 |
-| Days with mean above 25 °C | 0 | 0 | 0 | 0.52 |
-| Freeze-thaw days | 107 | 99 | 90 | 90.52 |
+## Where did temperatures and precipitation change?
 
-The observed column uses all 340 reported dates. The matched columns use the same 746 station-days across 325 calendar dates in each comparison year. The historical column averages the matched yearly results. [Year-to-date values and coverage](Data%20Analysis/plots/2026_year_to_date_summary.csv)
+![The temperature estimates show warming throughout Alberta. The precipitation estimates show increases in some areas and decreases in others.](climate/figures/maps.png)
 
-## Historical seasonal reference
+**Figure 4. Northern, central and southern Alberta warmed, while precipitation trends differed across the province.** The left map shows temperature changes in °C per decade from 1948 to 2024. The right map shows changes in total precipitation in mm per decade from 1949 to 2023. Zero means no fitted change. Each colour represents a local estimate. The maps cannot establish whether each local trend is statistically reliable. [Map values](climate/grid/map.csv) · [Regional estimates](climate/grid/sensitivity.csv)
 
-![Historical seasonal temperature reference from the long-running station network](Data%20Analysis/plots/fig13_baseline_temperature.png)
+At and north of 56° N, the estimated warming rate was 0.35 °C per decade. From 53° N to just below 56° N it was 0.29 °C, and south of 53° N it was 0.26 °C. We weighted the 7,021 grid cells by the area each represents. [Boundaries and methods](climate/grid/README.md)
 
-![Historical snowfall and snow depth reference for the Edmonton-area stations](Data%20Analysis/plots/fig14_baseline_snow.png)
+## Did rain become heavier or more frequent?
 
-These figures use the 2000–2024 reference period. Within that period, Stony Plain UA reported snowfall in every year. The other three stations have snowfall observations through 2007. The [visualization audit](docs/readme-visualization-audit.md) describes the inputs for each view.
+Only five stations met our requirement for continuous daily records over the longest shared period we found, 1961–2003. Two are near Edmonton and none are in the far north. These records cannot establish a recent Alberta-wide rainfall trend.
 
-<details>
-<summary>Monthly heatmaps through December 6, 2026</summary>
+![The five stations show large swings in annual rainfall and in the average amount on rainy days.](climate/figures/rain.png)
 
-![Edmonton daily mean temperature averaged by month and year](Data%20Analysis/plots/fig1_heatmap_mean_temp.png)
+**Figure 5. The average across five Alberta stations showed no clear trend in annual rainfall or the amount that fell on rainy days from 1961 to 2003.** The upper panel shows total rain in millimetres (mm). The lower panel averages only days with at least 1 mm of rain. Each station has equal weight. Dashed lines average the latest ten years, including the year shown. [Station averages](climate/results/annual.csv) · [Daily rainfall methods](climate/rain/README.md)
 
-December 2026 averages the days reported through December 6.
+The five sites averaged 46.1 days a year with at least 1 mm of rain in 1961–1970 and 46.9 in 1994–2003. The average number of days reaching 20 mm fell slightly from 3.12 to 2.94. The evidence is inconclusive for both heavy rain days and the longest annual stretch with less than 1 mm of total precipitation per day.
 
-![Edmonton monthly total precipitation with crosses for incomplete months](Data%20Analysis/plots/fig2_heatmap_precipitation.png)
+For each station and year, we calculated rain’s share of the water from rain and snow. The average of those shares rose from 65.3% in the first ten years to 69.3% in the last ten. The average amount of water from snowfall fell from 174 to 142 mm, while rainfall averaged about 334 mm in both periods. These are station averages. [Rain and snow breakdown](climate/results/indicators.csv) · [Snow season dates](climate/rain/snow_season.csv)
 
-Each total sums the available-station daily averages for a month with observations on every day. An × marks an incomplete month.
+## Are unusual temperatures becoming more common?
 
-![Edmonton monthly mean snow depth with crosses for missing months](Data%20Analysis/plots/fig3_heatmap_snow_on_ground.png)
+Nine years in 1991–2020 were warmer than the threshold that marked the warmest 10% of Alberta years in 1961–1990. Three years crossed that threshold in the earlier period. Two years in each period were both unusually warm and unusually dry. [Definitions](docs/diagnostics.md) · [Counts](climate/results/unusual.csv)
 
-Monthly snow depth averages the daily values available in each month. An × marks a month without observations.
+![Eight station records show fewer very cold days and little long-term change in the frequency of days reaching 30 °C.](climate/figures/extremes.png)
 
-</details>
+**Figure 6. On average, eight Alberta stations recorded fewer days with lows below −20 °C over 1949–2020.** The upper line counts days per year with highs of at least 30 °C. The lower line counts days with lows below −20 °C. Each station has equal weight. The dashed lines average ten years ending in the year shown. The two panels use different scales. [Annual station averages](climate/results/annual.csv) · [Station records](climate/temp/annual.csv)
 
-<details>
-<summary>Full-year trends and extreme days through 2025</summary>
+Across these sites, very cold days averaged 47 per year in 1949–1958 and 32 in 2011–2020. Days reaching 30 °C averaged 3.4 and 3.6 respectively. The federal series includes estimates for missing days. We excluded years when any site had more than 36 estimated days as a check. The 60 remaining years from 1949 to 2014 still show a decline in very cold days. [Station selection and limitations](climate/temp/README.md)
 
-![Annual mean temperature and long-term trend for completed years](Data%20Analysis/plots/fig4_annual_temp_trend.png)
+## Is drought becoming more widespread?
 
-The fitted trend uses 2000–2024.
+![Mapped drought coverage rose sharply after 2020 and reached its highest annual average in 2023.](climate/figures/drought.png)
 
-![Days with a regional mean below −20 °C by completed year](Data%20Analysis/plots/fig5_extreme_cold_days.png)
+**Figure 7. In 2023, an average of 56% of Alberta’s area appeared in moderate or worse drought on month-end maps.** Each bar averages the 12 month-end percentages for one year from 2003 to 2025. It does not measure how long a particular location stayed dry. Unclassified areas remain in the denominator, so a low share can also reflect missing coverage. [Annual drought coverage](climate/drought/annual.csv) · [Monthly maps and classification](climate/drought/monthly.csv)
 
-![Days with a regional mean above +25 °C by completed year](Data%20Analysis/plots/fig6_extreme_hot_days.png)
+The estimated trend points down if the record ends in 2020 and up if it ends in 2025. June 2005 had no classified area in Alberta. The short record and changing coverage leave the long-term direction uncertain. [Drought methods](climate/drought/methods.md) · [Precipitation shortages over 12 months](climate/results/spi12.csv)
 
-![Observed freeze-thaw days by completed year](Data%20Analysis/plots/fig7_freeze_thaw_cycles.png)
+## What happened in Edmonton in 2026?
 
-Freeze-thaw days have a daily minimum below 0 °C and a maximum above 0 °C.
+From January 1 through December 13, Edmonton International Airport recorded **457.3 mm of rain in 2026, up from 318.0 mm in 2025**. That was 139.3 mm more rain, an increase of 43.8%. Both years had readings for all 347 days.
 
-![Annual mean temperature differences for 2000–2025 relative to the year 2000](Data%20Analysis/plots/fig8_annual_temp_anomaly.png)
+| Airport measurement from January 1 to December 13 | 2025 | 2026 |
+| --- | ---: | ---: |
+| Days with at least 1 mm of rain | 52 | 50 |
+| Days with at least 20 mm of rain | 2 | 8 |
+| Most rain in one day | 32.9 mm | 45.9 mm |
+| Total new snowfall | 89.6 cm | 81.4 cm |
 
-The zero line is the year 2000 annual mean of **3.08 °C**. Each bar compares a completed year with 2000. The 2025 annual mean was **1.54 °C warmer** than the reference year.
+The airport had two fewer rainy days by the 1 mm threshold, yet four times as many days reached 20 mm. The 2025 count was only two. A comparison of two partial years at one airport cannot tell us whether heavy rain is becoming more common across Alberta. [Check the airport observations](report/airport.csv)
 
-</details>
+The Edmonton area averaged 1.08 °C above its 2000–2024 average across 1,130 daily readings matched by station and calendar date. For the 1,063 pairs of readings from the same station and calendar day in both years, 2026 averaged 0.04 °C cooler than 2025. [Read the full Edmonton report](Edmonton.md) · [Compare the same dates](report/same_dates.csv)
 
-## Outlier review
+## How reliable are these findings?
 
-The review checked unusual readings against the official ECCC exports and recorded the source flags, sample sizes, and available readings from nearby stations. All verified readings were retained. June's high precipitation total remains on the full heatmap scale. [Outlier methods and audit rows](docs/2026-outlier-audit.md)
+We tested six questions together to reduce the chance of mistaking a random fluctuation for a trend. Only the long-term rise in Alberta’s temperature passed that test. The other five estimates remain uncertain. The ranges below are approximate 95% intervals for individual estimates. They describe uncertainty from variation between years. They cannot account for every gap or measurement error.
 
-## Data refresh and reproduction
+| Measurement | Period | Estimated change per decade | Approximate 95% interval |
+| --- | --- | ---: | ---: |
+| Alberta’s average temperature | 1948–2024 | +0.31 °C | +0.23 to +0.39 °C |
+| Alberta’s total precipitation | 1949–2023 | −0.52 mm | −5.00 to +3.64 mm |
+| Annual rain at five stations | 1961–2003 | −2.22 mm | −15.99 to +11.83 mm |
+| Rain per day with at least 1 mm at five stations | 1961–2003 | −0.06 mm | −0.25 to +0.12 mm |
+| Days with at least 20 mm of rain at five stations | 1961–2003 | −0.01 days | −0.23 to +0.19 days |
+| Longest annual stretch below 1 mm of daily precipitation at five stations | 1961–2003 | +0.26 days | −0.77 to +1.38 days |
 
-Run from the repository root with Python 3.10 or later, pandas, Matplotlib, NumPy, and SciPy. The [ECCC source archive](Clean%20Data/2026_eccc_sources.zip) contains the original observations, quality flags, and source checksums. The [Government of Canada station data portal](https://climate.weather.gc.ca/historical_data/search_historic_data_e.html) provides the original daily files.
+The provincial temperature series ends in 2024 because the newer download repeatedly failed. We used the complete earlier release throughout. We also lack comparable reporting histories for tornadoes, hail, freezing rain and blizzards. We cannot draw a single conclusion about all forms of severe weather.
 
-```bash
-python refresh_weather.py --source-archive "Clean Data/2026_eccc_sources.zip" --output-dir validation-output
-MPLBACKEND=Agg python "Data Analysis/data_analysis.py"
-python check_outliers.py --output docs/2026-outlier-audit.csv
-python -m unittest discover -v
-```
-
-For a new ECCC snapshot, run `python refresh_weather.py --through YYYY-MM-DD` with the last completed date to include.
-
-See the [figure-by-figure audit](docs/readme-visualization-audit.md) for sources and methods. The [February 2026 exploratory analysis](Exploratory%20Data%20Analysis/EDA_Summary.md) preserves the original figures and the 2025 comparison.
+- The [research protocol](research/protocol.md) sets out the questions and the rules for selecting records.
+- The [research notes](research/review.md) explain how we measured uncertainty, checked the figures and tested alternative interpretations.
+- The [source register](climate/sources.csv) identifies the federal observations and Alberta boundary files. The [Edmonton register](sources.csv) covers the separate local update.
+- The [reproduction guide](research/reproduce.md) explains how to rebuild the tables and charts and review later revisions.
