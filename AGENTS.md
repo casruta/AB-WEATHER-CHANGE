@@ -26,3 +26,7 @@ Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/1
 ## Alberta climate study
 
 Keep the local update intact alongside the provincial study. Follow the [research protocol](research/protocol.md) for temperature, precipitation, drought and extreme weather comparisons. Use the [time series checks](docs/ROBUSTNESS.md#review-annual-trends-and-changing-samples) to challenge direction, uncertainty, sample and source changes. Prefer verified federal series and provincial boundaries. Retain the original files or a reproducible extraction with source hashes for large archives. Restrict claims to the actual station sample or area. Rebuild all affected tables and figures before independent publication review.
+
+## README temperature visuals
+
+Follow the [cleaning priorities and input definitions](Clean%20Data/Power%20BI/README.md). Generate clean datasets separately from source archives. Use Python to build Power BI-style dashboard images with the harness palette, visible comparison periods, signed changes and accessible tables. Keep annual station temperatures separate from provincial changes. Rebuild and verify the inputs and figures together before publication.

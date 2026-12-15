@@ -40,3 +40,14 @@ The calendar and seasonal tables use the same adjusted station and gridded data 
 - The reader correctly interpreted the latest 0.42 °C rise and the overlap between moving comparisons. The final summary table replaces the draft chart. We checked the extreme and latest rows against the 58 differences. The table layout has not had a separate visual review.
 
 These are exploratory comparisons. The choice of years affects the size and direction of the differences. The primary tests are unchanged.
+
+## Dashboard review for Figures 2 and 3
+
+We used Python, pandas and Matplotlib to prepare four chart inputs and two static dashboards. We checked the annual line and signed bars, the calendar comparisons, all 58 moving comparisons and the seasonal grid against the reviewed series. The second dashboard supplements the earlier summary table. These are descriptive comparisons.
+
+A reader saw the captions and both 370-pixel images in isolation. The reader distinguished area estimates from station means and correctly described the shared years in adjacent comparisons. Independent verification confirmed the numbers, including all 24 seasonal differences. The first reader found the source lines hard to read. We shortened and enlarged them. A fresh reader identified both ECCC sources at the same width and reported the following comparisons.
+
+- Alberta averaged 1.30 °C cooler in 2024 than in 2023.
+- The 1980s averaged 0.84 °C warmer than the 1970s.
+
+The small axis labels require more effort to read on a phone. The full images and exact values are available through the README.

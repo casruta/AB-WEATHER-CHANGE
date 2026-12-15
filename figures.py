@@ -10,6 +10,7 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import Polygon
 import numpy as np
 import pandas as pd
+import temperature_figures
 from scipy.spatial import cKDTree
 
 GRID = Path('climate/grid')
@@ -202,6 +203,7 @@ def main():
     seasons = pd.read_csv(GRID / 'seasonal.csv').query("region == 'Alberta'")
     with mpl.style.context('docs/styles/velocity.mplstyle'):
         temperature(annual)
+        temperature_figures.render(OUT)
         precipitation(annual)
         seasonal(seasons)
         maps(annual)
