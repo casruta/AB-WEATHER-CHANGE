@@ -21,8 +21,12 @@ Adapted from the [Alberta population and education spending agent guide](https:/
 
 ## Applying the report checks
 
-Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/1013ff1cdae6b979039ccca0d6b816862aabcf66) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
+Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/9d772574862a42ca96df398d34b33bb66ffe88b5) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
 
 ## Alberta climate study
 
 Keep the local update intact alongside the provincial study. Follow the [research protocol](research/protocol.md) for temperature, precipitation, drought and extreme weather comparisons. Use the [time series checks](docs/ROBUSTNESS.md#review-annual-trends-and-changing-samples) to challenge direction, uncertainty, sample and source changes. Prefer verified federal series and provincial boundaries. Retain the original files or a reproducible extraction with source hashes for large archives. Restrict claims to the actual station sample or area. Rebuild all affected tables and figures before independent publication review.
+
+## README temperature visuals
+
+Follow the [cleaning priorities and input definitions](Clean%20Data/Temperature/README.md). Generate clean datasets separately from source archives. Use Python to build Velocity White Papers figures in figures.py with the harness palette, visible comparison periods, signed changes and accessible tables. Keep annual station temperatures separate from provincial changes. Rebuild and verify the inputs and figures together before publication.

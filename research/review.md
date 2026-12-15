@@ -30,3 +30,44 @@ Two fresh reader agents interpreted the figures and captions before seeing the s
 7. The reader interpreted 56% as the 2023 mean of month-end mapped shares. The monthly record supports that interpretation and leaves location-specific duration unresolved.
 
 Both readers recognized long-term warming and the limits of the rainfall evidence. The final reader also distinguished the two-year airport comparison from the provincial trend. The [previous local review](../report/reading.md) covers the preserved [Edmonton report](../Edmonton.md).
+
+## Temperature comparisons between adjacent periods
+
+The calendar and seasonal tables use the same adjusted station and gridded data as the main study. An independent calculation from monthly provincial records and eight station series confirmed the comparisons. We checked the draft Markdown with a fresh reader before sharing the calculations.
+
+- The reader distinguished the 1990s station decrease of 0.17 °C from the provincial increase of 0.05 °C. The station mean was 2.89 °C.
+- The reader identified a winter decrease of 0.42 °C and a summer increase of 0.47 °C between the 2000s and 2010s. December belongs to the next winter.
+- The reader correctly interpreted the latest 0.42 °C rise and the overlap between moving comparisons. The final summary table replaces the draft chart. We checked the extreme and latest rows against the 58 differences. The table layout has not had a separate visual review.
+
+These are exploratory comparisons. The choice of years affects the size and direction of the differences. The primary tests are unchanged.
+
+## Earlier review for Figures 2 and 3 (superseded)
+
+We used Python, pandas and Matplotlib to prepare four chart inputs and two static dashboards. We checked the annual line and signed bars, the calendar comparisons, all 58 moving comparisons and the seasonal grid against the reviewed series. The second dashboard supplements the earlier summary table. These are descriptive comparisons.
+
+A reader saw the captions and both 370-pixel images in isolation. The reader distinguished area estimates from station means and correctly described the shared years in adjacent comparisons. Independent verification confirmed the numbers, including all 24 seasonal differences. The first reader found the source lines hard to read. We shortened and enlarged them. A fresh reader identified both ECCC sources at the same width and reported the following comparisons.
+
+- Alberta averaged 1.30 °C cooler in 2024 than in 2023.
+- The 1980s averaged 0.84 °C warmer than the 1970s.
+
+The small axis labels require more effort to read on a phone. The full images and exact values are available through the README.
+
+## Earlier layout review (superseded)
+
+The revised images keep the cream paper, navy and rust accents, Inter labels and JetBrains Mono metadata. The first panel now shows the comparison used in the cards. The moving comparisons precede the calendar comparisons. The source values and periods are unchanged.
+
+A fresh reader saw the captions and both images at 375 pixels wide. They correctly distinguished the eight-station series from the Alberta changes and the 43 warmer rolling periods from the six warmer calendar comparisons. An independent check confirmed the values. The reader flagged the two early station means below zero. Both are negative in the source, so we extended the labelled axis to −2 °C and checked the image again. Use the linked annual values for individual years that are hard to pick out at phone width.
+
+## Velocity White Papers figures
+
+A fresh reader checked both figures at 375 pixels wide. They read the 2020 endpoint as the average for 2011–2020 and identified the limited station coverage. The dashed line averages the current year and nine earlier years at the eight stations.
+
+The 1980s averaged 0.84 °C warmer than the 1970s. The reader distinguished the six calendar comparisons from the 58 overlapping comparisons and identified the last two periods. We clarified the province-wide coverage in the caption. The source notes are small on phones. The README links to full-size charts and exact values.
+
+After the label spacing change, a reader correctly identified all six signed changes at 375 pixels wide. A verifier matched them to the provincial CSV and checked that gridlines cleared the labels at 375 and 850 pixels. The moving bars show direction at phone width. See the linked table for exact values.
+
+## Aligned decade values
+
+A reader checked the 375 px export with the six values under the decades. They read the 1980s increase as +0.84 °C and identified the 1950s as the first comparison period. We named both periods for the first and last bars in the caption. The moving series has a linked table for exact values. A separate check reproduced the annual and decade comparisons from the grid and station data.
+
+Edmonton snowfall and temperature values now share a right-hand column. The label checks passed with the publication fonts and the fallback fonts. We inspected the aligned rows at 375 pixels wide.

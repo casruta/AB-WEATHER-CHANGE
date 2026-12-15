@@ -3,6 +3,7 @@ import argparse
 import calendar
 import csv
 import math
+from docs.tools.chart_labels import aligned_values, check_labels
 import os
 from pathlib import Path
 
@@ -35,7 +36,7 @@ def read_table(path):
 def plot(rows, labels, destination, *, snow):
     height = 224 + len(rows) * (46 if snow else 36)
     fig = plt.figure(figsize=(6.4, height / 100), layout="none")
-    ax = fig.add_axes([.17, 94 / height, .79, 1 - 224 / height])
+    ax = fig.add_axes([.17, 94 / height, .67, 1 - 224 / height])
     if snow:
         title = "Snowfall at Edmonton International Airport"
         subtitle = "The bars compare new snow over the same dates in both years."
@@ -54,13 +55,15 @@ def plot(rows, labels, destination, *, snow):
     fig.text(.035, 15 / height, "Source  ·  Environment and Climate Change Canada" +
              ("  ·  Station 50149" if snow else ""), family="monospace", size=9.36, color=GREY)
 
+    values = []
     extent = 1
     for i, row in enumerate(rows):
         for j, key in enumerate(fields):
             y = i + ((j - .5) * .4 if snow else 0)
             if not row[key].strip():
-                ax.annotate("Incomplete" if snow else "No matches", (0, y),
-                            xytext=(4, 0), textcoords="offset points", va="center", size=10.8)
+                missing = aligned_values(ax, [y], [None], horizontal=True)
+                missing[0].set_text("Incomplete" if snow else "No matches")
+                values.extend(missing)
                 continue
             value = float(row[key])
             if not math.isfinite(value) or (snow and value < 0):
@@ -68,10 +71,8 @@ def plot(rows, labels, destination, *, snow):
             extent = max(extent, abs(value))
             colour = (NAVY, RUST)[j] if snow else (NAVY if value < 0 else RUST)
             ax.barh(y, value, height=.32 if snow else .56, color=colour)
-            text = f"{value:.1f}" if snow else (f"{value:+.2f}" if abs(value) >= .005 else "0.00")
-            ax.annotate(text.replace("-", "−"), (value, y),
-                        xytext=(-4 if value < 0 else 4, 0), textcoords="offset points",
-                        va="center", ha="right" if value < 0 else "left", size=10.8)
+            values.extend(aligned_values(ax, [y], [value], horizontal=True,
+                                         decimals=1 if snow else 2, signed=not snow))
 
     ax.set_yticks(range(len(rows)), labels)
     ax.set_ylim(len(rows)-.5, -.5)
@@ -83,6 +84,7 @@ def plot(rows, labels, destination, *, snow):
     ax.grid(True, axis="x")
     ax.spines["left"].set_visible(False)
     ax.axvline(0, color=GREY, linewidth=1, clip_on=False)
+    check_labels(fig, values)
     fig.savefig(destination)
     plt.close(fig)
 
