@@ -1,7 +1,7 @@
 {
   "decisions": {},
   "reviewed_files": {
-    "README.md": "add7e80a6bc890599ae022ee34a4676fd4394a9b9463c9e7303732f9b2d848c0",
+    "README.md": "0bd49b78d5194838da024f15ce8d3a4e86a5b20ca3c8c2386caf514be013855d",
     "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
     "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
     "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
@@ -139,7 +139,7 @@
     "review/openings.txt": "40bdbd6613f6630582adc0fe0eb5355a4ed1ae8ee888a2b9c41c09d3f00ebc91"
   },
   "editorial": {
-    "report_sha256": "add7e80a6bc890599ae022ee34a4676fd4394a9b9463c9e7303732f9b2d848c0",
+    "report_sha256": "0bd49b78d5194838da024f15ce8d3a4e86a5b20ca3c8c2386caf514be013855d",
     "record": "research/review.md",
     "decision": "pass",
     "figures": {

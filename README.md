@@ -1,4 +1,4 @@
-# How have temperature and precipitation changed in Alberta since the late 1940s?
+# How has Alberta’s climate changed?
 
 **Alberta’s average temperature rose by an estimated 0.31 °C per decade from 1948 to 2024.** Winter temperatures rose fastest.
 
