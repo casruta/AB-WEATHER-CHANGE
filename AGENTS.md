@@ -1,5 +1,7 @@
 # Working in this repository
 
+Before editing or regenerating any writing, apply [Protect my words](docs/data-analysis-harness.md#protect-my-words). Respect author-marked passages and human-written front matter even when a general rewrite is requested.
+
 Adapted from the [Alberta population and education spending agent guide](https://github.com/casruta/AB-Population-Increase-vs-Education-Spending/blob/8938356af1cbddce9f2d8a8dafb0aeb76d78d3e4/AGENTS.md).
 
 ## Data accuracy
@@ -21,7 +23,7 @@ Adapted from the [Alberta population and education spending agent guide](https:/
 
 ## Applying the report checks
 
-Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/9d772574862a42ca96df398d34b33bb66ffe88b5) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
+Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/3ed4ac982f843058fe20fc129d730293e4d5139c) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
 
 ## Alberta climate study
 
