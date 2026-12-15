@@ -83,3 +83,7 @@ The reviewer flagged three risks. Line 56 now identifies overlapping comparisons
 > Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024, with winter warming faster than summer. Temperatures rose in 43 of 58 overlapping comparisons of consecutive ten-year periods. Provincial precipitation showed no clear trend from 1949 to 2023. The five rainfall stations cannot establish a recent provincial trend, and the drought trend depends on the end year. Only the rise in average temperature passed the statistical check across six main climate indicators.
 
 The [primary results](../climate/results/primary.csv) support the two provincial estimates and the restriction to five rainfall stations. The [protocol](protocol.md) defines the six tests. The [decade](../climate/results/temperature_decades.csv) and [moving](../climate/results/temperature_rolling.csv) tables confirm the fixed range and the 43 increases and 15 decreases. The [local data](../report/periods.csv) confirm the 2026 window. The revised captions describe the same nine figures and the data links are unchanged.
+
+## Data report review
+
+The revised methods explain the trend per decade and the adjustment for six tests. The estimated temperature increase was 0.31 °C per decade. Annual precipitation showed no clear trend. The review checked the opening sentences, section order and explanation of the calculations against the reported results.

@@ -21,7 +21,7 @@ Adapted from the [Alberta population and education spending agent guide](https:/
 
 ## Applying the report checks
 
-Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/0954af473a047c609f1c22851d4a66c99f756716) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Lead each paragraph with its point and record an independent review of the first sentences before release. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
+Use the [pinned harness](https://github.com/casruta/DATA-HARNESS/tree/2bb18c03008df3d5050ce65520161edcb7715290) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Lead each paragraph with its point and record an independent review of the first sentences before release. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
 
 ## Alberta climate study
 
@@ -30,3 +30,5 @@ Keep the local update intact alongside the provincial study. Follow the [researc
 ## README temperature visuals
 
 Follow the [cleaning priorities and input definitions](Clean%20Data/Temperature/README.md). Generate clean datasets separately from source archives. Use Python to build Velocity White Papers figures in figures.py with the harness palette, visible comparison periods, signed changes and accessible tables. Keep annual station temperatures separate from provincial changes. Rebuild and verify the inputs and figures together before publication.
+
+Follow the [data report standard](docs/PLAIN_LANGUAGE.md#data-report-structure) for the research README. Preserve its length and explain calculations under Statistical methods. Run `python -B docs/tools/check_structure.py README.md` before publishing.
