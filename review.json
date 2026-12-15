@@ -1,7 +1,7 @@
 {
   "decisions": {},
   "reviewed_files": {
-    "README.md": "5c60b0d793cebb507a9e7481edba97e7ee603cb750e8d312b8bf939bdf76b8ac",
+    "README.md": "ec9f081b37ed93eb69fd30ebf8c381754fbddd67694093561d8566c10b9d6d81",
     "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
     "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
     "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
@@ -136,10 +136,10 @@
     "docs/2026-outlier-audit.md": "84f11b433459d7ae31aa818e88746ac076f8b16f83e9c598843b4eaa669fc198",
     "docs/readme-visualization-audit.md": "55ece8731a8d0db8b2cbccd55fc8f95ec707beef018ecc6cfc2a5718a7600c4a",
     "check_outliers.py": "b7e17c23906c82b358b0b498b03ee3eb396661994408d8be03b4fea5e0ab66e1",
-    "review/openings.txt": "5cfa2f4b8cb3e03e7753a5302a5c1d08b8b34ca57955fa454c9a92ab03597b24"
+    "review/openings.txt": "0a6ec97b82f7aca25e8787d37cabf122c6877f8e0c2001373252761016ac84d1"
   },
   "editorial": {
-    "report_sha256": "5c60b0d793cebb507a9e7481edba97e7ee603cb750e8d312b8bf939bdf76b8ac",
+    "report_sha256": "ec9f081b37ed93eb69fd30ebf8c381754fbddd67694093561d8566c10b9d6d81",
     "record": "research/review.md",
     "decision": "pass",
     "figures": {
