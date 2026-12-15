@@ -32,6 +32,8 @@ We fitted a straight line to each annual series by least squares and multiplied 
 
 For each ten-year comparison, we subtracted the earlier average from the later one. We first used complete calendar decades, then shifted the two ten-year periods forward one year at a time. For drought, we averaged the 12 monthly percentages of Alberta’s area in moderate or worse drought.
 
+The [annual](climate/results/temperature_years.csv) and [decade](climate/results/temperature_decades.csv) tables distinguish station averages from differences relative to the historical average. In these tables, `stations_mean_c` gives the station average. Columns ending in `_anomaly_c` measure departures from the historical average and `_change_c` compares successive periods. Blanks mark unavailable comparisons or observations.
+
 ## Results
 
 ### Annual temperature changes
@@ -181,14 +183,6 @@ Only the rise in Alberta’s average temperature passed the statistical test acr
 | Rain per day with at least 1 mm at five stations | 1961–2003 | −0.06 mm | −0.25 to +0.12 mm |
 | Days with at least 20 mm of rain at five stations | 1961–2003 | −0.01 days | −0.23 to +0.19 days |
 | Longest annual stretch below 1 mm of daily precipitation at five stations | 1961–2003 | +0.26 days | −0.77 to +1.38 days |
-
-## Reproducibility
-
-The [annual](climate/results/temperature_years.csv) and [decade](climate/results/temperature_decades.csv) tables distinguish station averages from differences relative to the historical average. In these tables, `stations_mean_c` gives the station average. Columns ending in `_anomaly_c` measure departures from the historical average and `_change_c` compares successive periods. Blanks mark unavailable comparisons or observations.
-
-- The [research protocol](research/protocol.md) sets out the questions and the rules for selecting records.
-- The [research notes](research/review.md) explain how we measured uncertainty, checked the figures and tested alternative interpretations.
-- The [reproduction guide](research/reproduce.md) explains how to rebuild the tables and charts and review later revisions.
 
 ## Disclosures
 
