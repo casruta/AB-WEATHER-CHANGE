@@ -36,6 +36,31 @@ def describe(y, sample, field):
                 per_decade=slope(y))
 
 
+def temperature_tables(annual, seasons):
+    """Compare complete adjacent windows, preserving calendar gaps."""
+    annual = annual.rename(columns={'mean_c': 'stations_mean_c',
+                                    'temp_anomaly_c': 'alberta_anomaly_c'})
+    annual = annual.reindex(range(annual.index.min(), annual.index.max()+1))
+    yearly = annual.copy()
+    for area, field in [('stations', 'stations_mean_c'), ('alberta', 'alberta_anomaly_c')]:
+        yearly[area+'_change_c'] = annual[field].diff()
+
+    seasonal = seasons.pivot(index='year', columns='season', values='temp_anomaly_c')
+    seasonal = seasonal[['Winter', 'Spring', 'Summer', 'Autumn']]
+    seasonal.columns = [s.lower()+'_anomaly_c' for s in seasonal]
+    means = annual.join(seasonal).rolling(10, min_periods=10).mean()
+    changes = means.diff(10)
+    changes.columns = [s.split('_')[0]+'_change_c' for s in means]
+    windows = means.join(changes).rename_axis('end_year')
+    windows.insert(0, 'start_year', windows.index-9)
+    complete = windows.alberta_anomaly_c.notna()
+    return {
+        'temperature_years': yearly.rename_axis('year').reset_index(),
+        'temperature_decades': windows[complete & (windows.start_year % 10 == 0)].reset_index(),
+        'temperature_rolling': windows[windows.alberta_change_c.notna()].reset_index(),
+    }
+
+
 def build():
     grid = pd.read_csv(C/'grid/annual.csv')
     rain = pd.read_csv(C/'rain/annual.csv')
@@ -85,7 +110,8 @@ def build():
     long_site = pd.read_csv(C/'rain/extended.csv').query('station == 3081680').set_index('year')
     for field in PRIMARY[2:]:
         checks.append(describe(long_site[field],'3081680 extended',field))
-    for season, df in pd.read_csv(C/'grid/seasonal.csv').query('region=="Alberta"').groupby('season'):
+    seasons = pd.read_csv(C/'grid/seasonal.csv').query('region=="Alberta"')
+    for season, df in seasons.groupby('season'):
         for field in PRIMARY[:2]:
             details.append(describe(df.set_index('year')[field].dropna(),season,field))
     for field in PRIMARY:
@@ -115,7 +141,8 @@ def build():
     table['change_from_prior_c'] = temperature.diff()
     for a,b in [(1991,2020),(2000,2024)]:
         table[f'relative_to_{a}_{b}_c'] = temperature-temperature.loc[a:b].mean()
-    return {'primary':pd.DataFrame(estimates), 'indicators':pd.DataFrame(details),
+    return {**temperature_tables(table[['mean_c','temp_anomaly_c']], seasons),
+            'primary':pd.DataFrame(estimates), 'indicators':pd.DataFrame(details),
             'sensitivity':pd.DataFrame(checks), 'annual':table.rename_axis('year').reset_index()}
 
 

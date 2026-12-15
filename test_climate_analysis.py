@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import theilslopes
 
-from climate_analysis import balanced, build, describe
+from climate_analysis import balanced, build, describe, temperature_tables
 
 DATA = Path(__file__).resolve().parent / 'climate'
 T, P = 'temp_anomaly_c', 'precip_mm'
@@ -41,6 +41,39 @@ class ClimateAudit(unittest.TestCase):
         cls.primary = pd.read_csv(DATA/'results/primary.csv').set_index('metric')
         cls.annual = pd.read_csv(DATA/'results/annual.csv').set_index('year')
         cls.checks = pd.read_csv(DATA/'results/sensitivity.csv')
+
+    def test_temperature_windows(self):
+        years = pd.read_csv(DATA/'results/temperature_years.csv').set_index('year')
+        grid = self.grid.query("region == 'Alberta'").set_index('year')[T]
+        stations = self.temp.groupby('year').mean_c.mean().reindex(grid.index)
+        for name, series in [('stations', stations), ('alberta', grid)]:
+            np.testing.assert_allclose(years[name+'_change_c'], series.diff(), atol=1e-7)
+        seasons = pd.read_csv(DATA/'grid/seasonal.csv').query("region == 'Alberta'")
+        series = {'alberta': grid, 'stations': stations}
+        for season, rows in seasons.groupby('season'):
+            series[season.lower()] = rows.set_index('year')[T].sort_index()
+        for kind, ends in [('decades', range(1959, 2020, 10)), ('rolling', range(1967, 2025))]:
+            data = pd.read_csv(DATA/'results'/f'temperature_{kind}.csv')
+            self.assertEqual(data.end_year.tolist(), list(ends))
+            for row in data.itertuples():
+                end = row.end_year
+                self.assertEqual(row.start_year, end-9)
+                for key, values in series.items():
+                    pair = values.reindex(range(end-19, end+1)).to_numpy()
+                    change = getattr(row, key+'_change_c')
+                    if np.isnan(pair).any():
+                        self.assertTrue(np.isnan(change))
+                    else:
+                        self.assertAlmostEqual(change, np.mean(pair[10:]-pair[:10]), places=6)
+
+    def test_missing_calendar_year(self):
+        table = self.annual[['mean_c', T]].drop(1982)
+        seasons = pd.read_csv(DATA/'grid/seasonal.csv').query("region == 'Alberta'")
+        result = temperature_tables(table, seasons)
+        self.assertNotIn(1989, result['temperature_decades'].end_year.values)
+        rolling = result['temperature_rolling'].end_year
+        self.assertFalse(rolling.between(1982, 2001).any())
+        self.assertIn(2002, rolling.values)
 
     def test_release_rebuild(self):
         for name, frame in build().items():
