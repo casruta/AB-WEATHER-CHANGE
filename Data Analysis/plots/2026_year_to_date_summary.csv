@@ -1,0 +1,5 @@
+Metric,Unit,Through,Days in window,2026 observed,2026 reporting days,2026 matched,2025 matched,2000–2024 matched mean,Matched days per year,Matched station-days per year,Contributing stations
+Mean temperature,°C,2026-12-13,347,5.60,347,5.67,5.62,4.54,332,758,4
+Days with mean temperature below −20 °C,days,2026-12-13,347,5.00,347,5.00,18.00,10.12,332,758,4
+Days with mean temperature above 25 °C,days,2026-12-13,347,0.00,347,0.00,0.00,0.52,332,758,4
+Freeze-thaw days (minimum < 0 °C and maximum > 0 °C),days,2026-12-13,347,113.00,347,104.00,90.00,92.96,332,758,4

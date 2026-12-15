@@ -43,3 +43,8 @@ jobs:
           done
           python -B report_charts.py --output /tmp/weather/report
           python -B "Data Analysis/data_analysis.py" --output-dir /tmp/edmonton-weather-plots
+          python -B check_outliers.py --output /tmp/weather/audit.csv
+          cmp docs/2026-outlier-audit.csv /tmp/weather/audit.csv
+          for file in 2026_year_to_date_summary.csv annual_temperature_references.csv; do
+            cmp "Data Analysis/plots/$file" "/tmp/edmonton-weather-plots/$file"
+          done
