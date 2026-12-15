@@ -12,6 +12,8 @@ Edmonton Intl A (50149) is a separate station from International CS. Only 50149 
 
 The [diagnostic plots](../Data%20Analysis/plots/) describe daily patterns, extremes and annual averages using the original analysis script. The matched report tables answer the questions in the README. The [earlier report](https://github.com/casruta/Alberta-Weather-/blob/c1097218f93256c663295db5cdd228e5140ed645/README.md) and February exploratory files predate this review.
 
+The [chart audit](readme-visualization-audit.md) lists the additional diagnostic views and explains their comparison periods. The [outlier review](2026-outlier-audit.md) checks unusual readings against the station exports.
+
 ## What changed in the records?
 
 We compared the [previous clean file](https://github.com/casruta/Alberta-Weather-/blob/c1097218f93256c663295db5cdd228e5140ed645/Clean%20Data/edmonton_weather_clean.csv) with the December 14 exports. Across 37,988 station dates for the four historical series, [3,987 fields on 1,246 dates](../report/history_changes.csv) differed. Of those fields, 142 gained a value, 66 became blank and 3,779 changed numerically. For example, the January 1, 2015 Stony Plain snowfall changed from 15.4 cm to 5.0 cm. The cause is unknown. We used the current archived exports consistently. Holding the 2026 sample fixed, the estimated temperature difference moved from 1.078920 °C to 1.083271 °C.

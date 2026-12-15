@@ -31,8 +31,8 @@ Earlier exploratory files are in `Exploratory Data Analysis/`. Active files are 
 | `fig4_annual_temp_trend.png` | `fig4_annual_temp_trend.png` | Verify the completed-year averages and the 2000–2024 regression. |
 | `fig5_extreme_cold_days.png` | `fig5_extreme_cold_days.png` | Verify the completed-year counts below −20 °C. |
 | `fig6_extreme_hot_days.png` | `fig6_extreme_hot_days.png` | Verify the completed-year counts above +25 °C. |
-| `fig7_freeze_thaw_cycles.png` | `fig7_freeze_thaw_cycles.png` | Apply a strict zero boundary. Floating-point noise had counted six exact-zero days. The corrected 2000–2024 average is 103.88 days. |
-| `fig8_annual_temp_anomaly.png` | `fig8_annual_temp_anomaly.png` | Compare completed years with the 2000 annual mean of 3.08 °C. Subtract the unrounded 2000 mean before rounding figure labels. |
+| `fig7_freeze_thaw_cycles.png` | `fig7_freeze_thaw_cycles.png` | Apply a strict zero boundary. Remove floating-point noise before testing for a crossing. The current 2000–2024 average is 104.08 days. |
+| `fig8_annual_temp_anomaly.png` | `fig8_annual_temp_anomaly.png` | Compare completed years with the 2000 annual mean of 3.08 °C. Subtract the unrounded 2000 mean before rounding the linked values. |
 
 ## Sources and calculation checks
 
