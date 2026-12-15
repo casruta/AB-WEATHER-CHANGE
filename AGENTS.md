@@ -21,7 +21,7 @@ Adapted from the [Alberta population and education spending agent guide](https:/
 
 ## Applying the report checks
 
-Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/27b05dc9f5a6771ca504ad35771497466c3a676b) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Lead each paragraph with its point and record an independent review of the first sentences before release. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
+Use the [pinned harness](https://github.com/casruta/data-analysis-harness/tree/0954af473a047c609f1c22851d4a66c99f756716) in docs. Follow its [source rules](docs/PUBLIC_RECORDS.md), [tool selection](docs/TOOL_SELECTION.md), [writing standard](docs/PLAIN_LANGUAGE.md) and [reader review workflow](docs/AGENT_WORKFLOW.md). Keep the README as the public report for general readers. Lead each paragraph with its point and record an independent review of the first sentences before release. Use the existing monthly comparisons, signed temperature bars and snowfall columns. Report Celsius differences in degrees. Never divide Celsius temperatures to report growth. Compare snowfall only over matching complete periods at the same station. Recheck all evidence before renewing review hashes.
 
 ## Alberta climate study
 
