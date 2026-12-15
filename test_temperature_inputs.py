@@ -1,4 +1,4 @@
-"""Check the coverage and meaning of the published dashboard data."""
+"""Check the coverage and meaning of the published temperature data."""
 import unittest
 import numpy as np
 

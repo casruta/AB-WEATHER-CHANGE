@@ -1,6 +1,6 @@
 # Temperature data for the README
 
-These four UTF-8 files supply the Python dashboard images and can also be imported into Power BI. They are derived from [reviewed results](../../climate/results/). The source archives remain in their original locations. Never edit these CSVs by hand.
+These four UTF-8 files supply the temperature figures and tables. They are derived from [reviewed results](../../climate/results/). The source archives remain in their original locations. Never edit these CSVs by hand.
 
 | File | One row per | Coverage and interpretation |
 |---|---|---|
@@ -19,6 +19,6 @@ These four UTF-8 files supply the Python dashboard images and can also be import
 
 ## Chart settings
 
-Import years as whole numbers, season as text and temperatures as decimal numbers. Keep blanks as nulls. All temperatures are in °C. The suffix mean_c denotes an absolute mean. The suffix change_c denotes a difference. Use one row per mark with no summation across periods. Filter the heatmap by season and later start year. Use the later end year on the rolling chart. Each annual change refers to the preceding calendar year.
+Import years as whole numbers, season as text and temperatures as decimal numbers. Keep blanks as nulls. All temperatures are in °C. The suffix mean_c denotes an absolute mean. The suffix change_c denotes a difference. Use one row per mark with no summation across periods. Read the seasonal table by season and later decade. Use the later end year on the rolling chart. Each annual change refers to the preceding calendar year.
 
 The eight-station dashed line uses the current year and nine previous complete years. Colour direction and signed labels together distinguish warming and cooling. To reproduce the graphics, run the input builder followed by figures.py as described in the release guide.

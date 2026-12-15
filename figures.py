@@ -10,8 +10,9 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import Polygon
 import numpy as np
 import pandas as pd
-import temperature_figures
 from scipy.spatial import cKDTree
+
+from temperature_inputs import chart_tables
 
 GRID = Path('climate/grid')
 OUT = Path(os.environ.get('CLIMATE_OUTPUT', 'climate/figures'))
@@ -88,6 +89,50 @@ def temperature(rows):
     bottom.axhline(0, color=GREY, lw=.9)
     timeline(bottom, years[1:])
     save(fig, 'annual')
+
+
+def station_temperature(rows):
+    years, values = observations(rows, 'stations_mean_c')
+    fig = canvas(420, 'Temperature at eight Alberta stations',
+                 f'Annual mean temperatures from {years[0]} to {years[-1]}. Each station has the same\n'
+                 'weight. The ten-year average ends in the year shown.', 'CanHomT')
+    ax = fig.add_axes([.12, .18, .83, .46])
+    ax.plot(years, values, color=NAVY, label='Annual mean')
+    smooth = pd.Series(values).rolling(10).mean()
+    ax.plot(years, smooth, color=RUST, ls='--', lw=2, label='Ten-year average')
+    ax.legend(loc='lower left', bbox_to_anchor=(0, 1.01), ncol=2, borderaxespad=0,
+              borderpad=0, columnspacing=1.2)
+    timeline(ax, years)
+    ax.axhline(0, color=GREY, lw=.9, zorder=1)
+    ax.set_ylabel('Mean temperature (°C)')
+    save(fig, 'years')
+
+
+def decade_temperature(calendar, rolling):
+    fig = canvas(655, 'Alberta’s temperature by decade',
+                 'Each bar compares a ten-year average with the previous ten years.\n'
+                 'Positive values mean warmer conditions. Negative values mean cooler.', 'CanGridT')
+    top = fig.add_axes([.12, .55, .83, .22])
+    bottom = fig.add_axes([.12, .115, .83, .22])
+    fig.text(.035, .813, 'Calendar decades', weight='bold', fontsize=13)
+    fig.text(.035, .418, 'Moving the dates forward one year at a time', weight='bold', fontsize=13)
+    fig.text(.035, .374, 'Each year marks the end of the later ten-year period.', color=GREY)
+    changes = calendar.alberta_change_c
+    bars = top.bar([f'{y}s' for y in calendar.start_year], changes, width=.61,
+                   color=np.where(changes > 0, RUST, NAVY))
+    top.bar_label(bars, labels=[signed(v) for v in changes], padding=3, fontsize=10.8)
+    years, delta = observations(rolling.rename(columns={'end_year': 'year'}), 'alberta_change_c')
+    bottom.bar(years, delta, color=np.where(delta > 0, RUST, NAVY), width=.86)
+    timeline(bottom, years)
+    lo, hi = min(0, delta.min()), max(0, delta.max())
+    margin = .21 * (hi - lo or 1)
+    for ax in (top, bottom):
+        ax.set_ylim(lo-margin, hi+margin)
+        ax.yaxis.set_major_locator(ticker.MaxNLocator(nbins=5, steps=[1, 2, 5, 10]))
+        ax.axhline(0, color=GREY, lw=.9)
+        ax.tick_params(length=0, pad=6)
+        ax.set_ylabel('Change (°C)')
+    save(fig, 'decades')
 
 
 def precipitation(rows):
@@ -203,7 +248,9 @@ def main():
     seasons = pd.read_csv(GRID / 'seasonal.csv').query("region == 'Alberta'")
     with mpl.style.context('docs/styles/velocity.mplstyle'):
         temperature(annual)
-        temperature_figures.render(OUT)
+        tables = chart_tables()
+        station_temperature(tables['annual'])
+        decade_temperature(tables['decades'], tables['rolling'])
         precipitation(annual)
         seasonal(seasons)
         maps(annual)

@@ -18,17 +18,17 @@ The estimated warming rate has an approximate 95% interval of **0.23 to 0.39 °C
 
 ### What did the eight stations record?
 
-![Alberta was cooler in 39 years and warmer in 37. Eight stations show large swings in annual mean temperature.](climate/figures/years.png)
+![The ten-year average at eight Alberta stations rises overall despite large annual swings.](climate/figures/years.png)
 
-**Figure 2. Alberta averaged 1.30 °C cooler in 2024 than in 2023.** Each bar compares a year with the previous year across Alberta, starting in 1949. Below zero means cooler. The lower panel shows actual mean temperatures at eight equally weighted stations from 1949 to 2020. The dashed line averages ten years ending in the year shown. The stations cover only part of Alberta. [Annual values](climate/results/temperature_years.csv) · [Clean chart inputs](Clean%20Data/Power%20BI/README.md)
+**Figure 2. The eight stations warmed over the long term.** The solid line shows the mean temperature in °C at eight equally weighted Alberta stations from 1949 to 2020. The dashed line averages ten years ending in the year shown. The stations cover only part of Alberta. [Annual values](climate/results/temperature_years.csv) · [Clean chart inputs](Clean%20Data/Temperature/README.md)
 
 ## How much warmer was each decade than the previous one?
 
 **Alberta warmed in all six comparisons between complete calendar decades.** The biggest rise was 0.84 °C from the 1970s to the 1980s. The 1990s averaged just 0.05 °C warmer than the 1980s.
 
-![All six calendar decades warmed. Moving the dates gives 43 warmer and 15 cooler periods. Winter changes range from −0.58 to +2.36 °C.](climate/figures/decades.png)
+![All six calendar decades warmed. Moving the dates gives 43 warmer and 15 cooler periods.](climate/figures/decades.png)
 
-**Figure 3. Alberta’s largest calendar-decade increase was 0.84 °C in the 1980s.** Each change compares a ten-year average with the previous ten years. Bars and seasonal cells use calendar decades from the 1950s through the 2010s. Winter includes the preceding December. The area chart and counts use all 58 pairs from 1948 to 2024. Each date marks the last year of the later period. The final value compares 2015–2024 with 2005–2014. Negative values mean cooler. [Calendar and seasonal changes](climate/results/temperature_decades.csv) · [Moving comparisons](climate/results/temperature_rolling.csv)
+**Figure 3. Alberta’s largest calendar-decade increase was 0.84 °C in the 1980s.** Each change compares Alberta’s province-wide gridded average with the previous ten years. The upper bars cover calendar decades from the 1950s through the 2010s. The lower bars show all 58 pairs from 1948 to 2024. Each date marks the last year of the later period. The final value compares 2015–2024 with 2005–2014. Negative values mean cooler. [Calendar and seasonal changes](climate/results/temperature_decades.csv) · [Moving comparisons](climate/results/temperature_rolling.csv)
 
 <details>
 <summary>Compare the station and provincial values by decade</summary>
@@ -73,9 +73,6 @@ Moving both decades forward one year at a time gives **43 warmer and 15 cooler c
 
 The 1980s had winters 2.36 °C warmer than the 1970s across Alberta. Summers warmed by 0.22 °C over the same comparison. In the 2010s, winters cooled while summers warmed.
 
-<details>
-<summary>Read all seasonal changes in a table</summary>
-
 | Alberta, later decade vs. previous decade | Winter °C | Spring °C | Summer °C | Autumn °C |
 |---|---:|---:|---:|---:|
 | 1960s vs. 1950s | +0.67 | +0.17 | +0.61 | +0.22 |
@@ -84,8 +81,6 @@ The 1980s had winters 2.36 °C warmer than the 1970s across Alberta. Summers war
 | 1990s vs. 1980s | −0.58 | +0.29 | +0.11 | +0.19 |
 | 2000s vs. 1990s | +1.33 | −1.12 | +0.15 | +0.78 |
 | 2010s vs. 2000s | −0.42 | +0.79 | +0.47 | −0.34 |
-
-</details>
 
 Positive values mean warmer and negative values mean cooler. Each winter includes the previous December, so the four seasons cover a different period from the calendar year. [Seasonal means and changes](climate/results/temperature_decades.csv)
 

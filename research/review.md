@@ -41,7 +41,7 @@ The calendar and seasonal tables use the same adjusted station and gridded data 
 
 These are exploratory comparisons. The choice of years affects the size and direction of the differences. The primary tests are unchanged.
 
-## Dashboard review for Figures 2 and 3
+## Earlier review for Figures 2 and 3 (superseded)
 
 We used Python, pandas and Matplotlib to prepare four chart inputs and two static dashboards. We checked the annual line and signed bars, the calendar comparisons, all 58 moving comparisons and the seasonal grid against the reviewed series. The second dashboard supplements the earlier summary table. These are descriptive comparisons.
 
@@ -52,8 +52,14 @@ A reader saw the captions and both 370-pixel images in isolation. The reader dis
 
 The small axis labels require more effort to read on a phone. The full images and exact values are available through the README.
 
-## Velocity dashboard layout review
+## Earlier layout review (superseded)
 
 The revised images keep the cream paper, navy and rust accents, Inter labels and JetBrains Mono metadata. The first panel now shows the comparison used in the cards. The moving comparisons precede the calendar comparisons. The source values and periods are unchanged.
 
 A fresh reader saw the captions and both images at 375 pixels wide. They correctly distinguished the eight-station series from the Alberta changes and the 43 warmer rolling periods from the six warmer calendar comparisons. An independent check confirmed the values. The reader flagged the two early station means below zero. Both are negative in the source, so we extended the labelled axis to −2 °C and checked the image again. Use the linked annual values for individual years that are hard to pick out at phone width.
+
+## Velocity White Papers figures
+
+A fresh reader checked both figures at 375 pixels wide. They read the 2020 endpoint as the average for 2011–2020 and identified the limited station coverage. The dashed line averages the current year and nine earlier years at the eight stations.
+
+The 1980s averaged 0.84 °C warmer than the 1970s. The reader distinguished the six calendar comparisons from the 58 overlapping comparisons and identified the last two periods. We clarified the province-wide coverage in the caption. The source notes are small on phones. The README links to full-size charts and exact values.

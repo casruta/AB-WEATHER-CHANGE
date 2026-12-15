@@ -29,4 +29,4 @@ Keep the local update intact alongside the provincial study. Follow the [researc
 
 ## README temperature visuals
 
-Follow the [cleaning priorities and input definitions](Clean%20Data/Power%20BI/README.md). Generate clean datasets separately from source archives. Use Python to build Power BI-style dashboard images with the harness palette, visible comparison periods, signed changes and accessible tables. Keep annual station temperatures separate from provincial changes. Rebuild and verify the inputs and figures together before publication.
+Follow the [cleaning priorities and input definitions](Clean%20Data/Temperature/README.md). Generate clean datasets separately from source archives. Use Python to build Velocity White Papers figures in figures.py with the harness palette, visible comparison periods, signed changes and accessible tables. Keep annual station temperatures separate from provincial changes. Rebuild and verify the inputs and figures together before publication.

@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT/'Clean Data'/'Power BI'
+OUT = ROOT/'Clean Data'/'Temperature'
 
 
 def inputs():
