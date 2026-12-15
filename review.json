@@ -1,7 +1,7 @@
 {
   "decisions": {},
   "reviewed_files": {
-    "README.md": "513572f97d33dc970f2196782136d2727d76cfaa30bccf41f250fdee0c756df8",
+    "README.md": "2eec1cf4f698be2bc399f5a18e4dc09b1757c0002a0963c06b838738b60721bf",
     "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
     "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
     "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
@@ -89,14 +89,14 @@
     "climate/temp/test_station.py": "83324c45acee56c3096962044599ccf614408ba13e4038640b9112bcc058e217",
     "research/protocol.md": "27375871d4159d243e01ed1caa922490ecf6bc17ac24ab38b623b8f259a0389c",
     "research/reproduce.md": "6a4c59a995a811762ca083f338a9c29114cbf4ec63921de17346ab7f169ce46c",
-    "research/review.md": "2e6ff42caf7f5bbcaad55c1b36aced34065519070f4170b71213051a40a217d0",
+    "research/review.md": "cb0c6ad049bb25e5c6b1b4dd1b43c604c2ab003dbe0a5d03193bc3c433928063",
     "report/airport.csv": "c8082e8e9b3d267989d6b79268c60ee9ebfcb8dc360aa4acedf48cdfe119bade",
     "check_climate.py": "1de7805fab7349a42cc6fe51de9ec16a1c0235fc7e938b8c642bf2d110c2a395",
     "climate_analysis.py": "84a5024b1f5ad11d9a667e612f18a70efabda209b8d719dba83ac0355a4caad5",
     "climate_refresh.py": "7704f96ea6079cd9c131cc0cdb4e226b3ea377f07283a58976a9716d2a44ef38",
     "climate_sources.py": "7dda0825fd8916126bf230d09ef5ccab15cba5656f49043f76cb448993d0633c",
     "diagnostics.py": "1f4bfaa516d6e375636917044c58ed63eabe423949c77cc6cf57f2513bc2f4a2",
-    "figures.py": "4f43336274c26c0aa4ffb4c4e32202796077e439d8b6d091053c05da9b7e486c",
+    "figures.py": "fee7400ae2a93801337dd731a514ba2ed89f52b81924b17d74ae5ffd80078308",
     "local_charts.py": "49ded2c57e3f5547da241700d6cbf72fe3169c4b1181216f0d5fdc6069667828",
     "test_airport.py": "bb05872d91b889dca1ea05939ed62104f9e58f6312c481861ed072e15c61aa6d",
     "test_climate_analysis.py": "bd6ee0caa74e6be12fe2ac34e67a7063b2e46170e2436c0718d6db418a04e243",
@@ -114,7 +114,7 @@
     "climate/results/temperature_years.csv": "2b808456760949b34de77227edb6d40d2e265948bd7798316dd0e6bf0621b4ce",
     "climate/results/temperature_decades.csv": "0c219080773ba227af2523dd024cf7d1c37ded6546e2e65d5df5e84876cf1840",
     "climate/results/temperature_rolling.csv": "1574c3dc475c90a2e2bbb4c56b0efa0976af7023348dfa0aaacc143767da96e6",
-    "climate/figures/decades.png": "647ee4f76615dfdfef95803aecef25feb2feed28ab0d69f8865acfae39945375",
+    "climate/figures/decades.png": "f59f1ff44b9b870536e8dd919c26dcd9f8e736568e9ff4f2016c13e0a55e51c7",
     "climate/figures/years.png": "8b2657dbbee8ec68c6c3e65a74dbee7081561c6b62b396acd4b211ddfd9d4b43",
     "temperature_inputs.py": "24861c3a6fc8d26374e1960cecab6e3aff8078f84d40a54957368a7abc7738df",
     "test_temperature_inputs.py": "0c9cc4fbb914c5c682b9eb2cc3a5d72cdf40aed7cd24bc679bff20e87582f494",
@@ -122,10 +122,11 @@
     "Clean Data/Temperature/annual.csv": "04febe817bcb088be723a702506ec2b72849e167488431a941b1cbb342173745",
     "Clean Data/Temperature/decades.csv": "be776e5aace7f765c00efdb53905f5872b4a2549a561ede747033e5708ff4e48",
     "Clean Data/Temperature/rolling.csv": "7d29ba3f341dce6feca4a3b62e8b6305a7fbcbf1a9ba02a6602b2f10a5fef211",
-    "Clean Data/Temperature/seasons.csv": "6a1bc375b4faa1ffb7e762873e1490c1327b97eadac101026d0cb66496c61ade"
+    "Clean Data/Temperature/seasons.csv": "6a1bc375b4faa1ffb7e762873e1490c1327b97eadac101026d0cb66496c61ade",
+    "docs/tools/chart_labels.py": "ebe55e04c65355a316cb60a7f3494b62b6f7df1262d9efc72a3f9172a6486e96"
   },
   "editorial": {
-    "report_sha256": "513572f97d33dc970f2196782136d2727d76cfaa30bccf41f250fdee0c756df8",
+    "report_sha256": "2eec1cf4f698be2bc399f5a18e4dc09b1757c0002a0963c06b838738b60721bf",
     "record": "research/review.md",
     "decision": "pass",
     "figures": {

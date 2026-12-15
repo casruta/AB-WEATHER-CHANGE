@@ -13,6 +13,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 from temperature_inputs import chart_tables
+from docs.tools.chart_labels import aligned_values, check_labels
 
 GRID = Path('climate/grid')
 OUT = Path(os.environ.get('CLIMATE_OUTPUT', 'climate/figures'))
@@ -120,8 +121,8 @@ def decade_temperature(calendar, rolling):
     changes = calendar.alberta_change_c
     bars = top.bar([f'{y}s' for y in calendar.start_year], changes, width=.61,
                    color=np.where(changes > 0, RUST, NAVY))
-    top.bar_label(bars, labels=[signed(v) for v in changes], padding=5, fontsize=10.8,
-                  bbox=dict(facecolor=fig.get_facecolor(), edgecolor='none', pad=2))
+    centres = [bar.get_x() + bar.get_width()/2 for bar in bars]
+    labels = aligned_values(top, centres, changes, offset=24)
     years, delta = observations(rolling.rename(columns={'end_year': 'year'}), 'alberta_change_c')
     bottom.bar(years, delta, color=np.where(delta > 0, RUST, NAVY), width=.86)
     timeline(bottom, years)
@@ -133,6 +134,7 @@ def decade_temperature(calendar, rolling):
         ax.axhline(0, color=GREY, lw=.9)
         ax.tick_params(length=0, pad=6)
         ax.set_ylabel('Change (°C)')
+    check_labels(fig, labels)
     save(fig, 'decades')
 
 

@@ -65,3 +65,7 @@ A fresh reader checked both figures at 375 pixels wide. They read the 2020 endpo
 The 1980s averaged 0.84 °C warmer than the 1970s. The reader distinguished the six calendar comparisons from the 58 overlapping comparisons and identified the last two periods. We clarified the province-wide coverage in the caption. The source notes are small on phones. The README links to full-size charts and exact values.
 
 After the label spacing change, a reader correctly identified all six signed changes at 375 pixels wide. A verifier matched them to the provincial CSV and checked that gridlines cleared the labels at 375 and 850 pixels. The moving bars show direction at phone width. See the linked table for exact values.
+
+## Aligned decade values
+
+A reader checked the 375 px export with the six values under the decades. They read the 1980s increase as +0.84 °C and identified the 1950s as the first comparison period. We named both periods for the first and last bars in the caption. The moving series has a linked table for exact values. A separate check reproduced the annual and decade comparisons from the grid and station data.

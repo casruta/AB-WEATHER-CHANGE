@@ -28,7 +28,7 @@ The estimated warming rate has an approximate 95% interval of **0.23 to 0.39 °C
 
 ![All six calendar decades warmed. Moving the dates gives 43 warmer and 15 cooler periods.](climate/figures/decades.png)
 
-**Figure 3. Alberta’s largest calendar-decade increase was 0.84 °C in the 1980s.** Each change compares Alberta’s province-wide gridded average with the previous ten years. The upper bars cover calendar decades from the 1950s through the 2010s. The lower bars show all 58 pairs from 1948 to 2024. Each date marks the last year of the later period. The final value compares 2015–2024 with 2005–2014. Negative values mean cooler. [Calendar and seasonal changes](climate/results/temperature_decades.csv) · [Moving comparisons](climate/results/temperature_rolling.csv)
+**Figure 3. Alberta’s largest calendar-decade increase was 0.84 °C in the 1980s.** Each change compares Alberta’s province-wide gridded average with the previous ten years. The first bar compares the 1960s with the 1950s. The last compares the 2010s with the 2000s. The lower bars show all 58 pairs from 1948 to 2024. Each date marks the last year of the later period. The final value compares 2015–2024 with 2005–2014. Negative values mean cooler. [Calendar and seasonal changes](climate/results/temperature_decades.csv) · [Moving comparisons](climate/results/temperature_rolling.csv)
 
 <details>
 <summary>Compare the station and provincial values by decade</summary>
