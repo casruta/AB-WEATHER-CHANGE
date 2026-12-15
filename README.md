@@ -16,11 +16,58 @@ The size of each change matters. A large rise can outweigh several small decline
 
 The estimated warming rate has an approximate 95% interval of **0.23 to 0.39 °C per decade**. Starting in 1970, 1990, 2000 or 2010 still gives a positive trend. The analysis does not establish whether warming is accelerating. [Alternative periods](climate/results/sensitivity.csv) · [Acceleration estimates](climate/results/models.csv)
 
+## How much warmer was each decade than the previous one?
+
+**Alberta warmed in all six comparisons between complete calendar decades.** The biggest rise was 0.84 °C from the 1970s to the 1980s. The 1990s averaged just 0.05 °C warmer than the 1980s.
+
+Each change in °C compares the row’s ten-year average with the one immediately above it. A minus sign means cooler, zero means no change and a dash means there is no earlier full decade. We calculate differences before rounding.
+
+| Years | Eight stations, mean °C | Eight stations, change °C | Alberta, change °C |
+|---|---:|---:|---:|
+| 1950–1959 | 1.60 | — | — |
+| 1960–1969 | 2.15 | +0.55 | +0.29 |
+| 1970–1979 | 2.07 | −0.08 | +0.16 |
+| 1980–1989 | 3.06 | +0.99 | +0.84 |
+| 1990–1999 | 2.89 | −0.17 | +0.05 |
+| 2000–2009 | 3.09 | +0.20 | +0.17 |
+| 2010–2019 | 3.16 | +0.08 | +0.26 |
+
+The [eight stations](climate/temp/README.md) have equal weight and cover 1949–2020. Their adjusted records include estimates for missing days. The [province-wide series](climate/grid/README.md) weights each area by its size and covers 1948–2024. It reports differences from the 1961–1990 average. Subtracting two periods cancels that reference value. The station mean represents only those sites.
+
+[Annual temperatures and changes from the prior year](climate/results/temperature_years.csv) · [Decade averages and changes](climate/results/temperature_decades.csv). In these tables, `stations_mean_c` gives the station average. Columns ending in `_anomaly_c` measure departures from the historical average and `_change_c` compares successive periods. Blanks mark unavailable comparisons or observations.
+
+### Does the choice of dates matter?
+
+Moving both decades forward one year at a time gives **43 warmer and 15 cooler comparisons** across Alberta. Each comparison uses two consecutive ten-year periods. Neighbouring comparisons share 19 years, so they cannot count as independent tests of acceleration.
+
+| Alberta comparison | Earlier period | Later period | Change in mean temperature |
+|---|---|---|---:|
+| Largest decrease | 1956–1965 | 1966–1975 | −0.49 °C |
+| Largest increase | 1965–1974 | 1975–1984 | +0.94 °C |
+| Latest | 2005–2014 | 2015–2024 | +0.42 °C |
+
+[Explore all 58 comparisons](climate/results/temperature_rolling.csv). The start and end years identify the later period. Subtract ten from both years to get the earlier period.
+
 ## Which seasons changed the most?
 
 ![Alberta winters warmed faster than summers. Seasonal precipitation estimates differ in direction.](climate/figures/seasons.png)
 
 **Figure 2. Alberta’s winters warmed by about 0.61 °C per decade, compared with 0.22 °C in summer.** Each bar estimates how much the seasonal average temperature or total precipitation changed per decade. Temperatures cover 1948–2024, with winters starting in 1949. Precipitation covers 1949–2023 in millimetres (mm) of water. Winter includes the previous December, so the four seasons together run from December to November. A negative number means a decrease. The seasonal bars show estimates only. Small changes in precipitation could reflect ordinary variation between years. [Seasonal observations](climate/grid/seasonal.csv) · [Estimated changes](climate/results/indicators.csv)
+
+### How did the seasons change from one decade to the next?
+
+The 1980s had winters 2.36 °C warmer than the 1970s across Alberta. Summers warmed by 0.22 °C over the same comparison. In the 2010s, winters cooled while summers warmed.
+
+| Alberta, later decade vs. previous decade | Winter °C | Spring °C | Summer °C | Autumn °C |
+|---|---:|---:|---:|---:|
+| 1960s vs. 1950s | +0.67 | +0.17 | +0.61 | +0.22 |
+| 1970s vs. 1960s | −0.06 | +0.89 | −0.06 | −0.15 |
+| 1980s vs. 1970s | +2.36 | +0.94 | +0.22 | −0.16 |
+| 1990s vs. 1980s | −0.58 | +0.29 | +0.11 | +0.19 |
+| 2000s vs. 1990s | +1.33 | −1.12 | +0.15 | +0.78 |
+| 2010s vs. 2000s | −0.42 | +0.79 | +0.47 | −0.34 |
+
+Positive values mean warmer and negative values mean cooler. Each winter includes the previous December, so the four seasons cover a different period from the calendar year. [Seasonal means and changes](climate/results/temperature_decades.csv)
 
 ## Does Alberta get more precipitation now?
 

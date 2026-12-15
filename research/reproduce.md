@@ -10,7 +10,7 @@ python -B check_climate.py
 python -B weather_report.py
 ```
 
-The first test suite includes checks on the published estimates. The harness tests the reusable calculations and review rules. The climate checker validates the register and the grid aggregation. It replays the station records and month-end drought coverage tables, runs the additional station and drought tests, recomputes all eight result tables and renders seven charts in a temporary directory. The last command verifies the approved text, figures, sources and local comparisons against review.json. The [workflow](../.github/workflows/weather.yml) also regenerates the earlier Edmonton tables from original archives and compares them byte for byte.
+The first test suite includes checks on the published estimates. The harness tests the reusable calculations and review rules. The climate checker validates the register and the grid aggregation. It replays the station records and month-end drought coverage tables, runs the additional station and drought tests, recomputes all eleven result tables and renders seven charts in a temporary directory. The last command verifies the approved text, figures, sources and local comparisons against review.json. The [workflow](../.github/workflows/weather.yml) also regenerates the earlier Edmonton tables from original archives and compares them byte for byte.
 
 ## How to verify the original files
 

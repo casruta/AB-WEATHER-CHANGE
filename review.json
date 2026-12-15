@@ -1,7 +1,7 @@
 {
   "decisions": {},
   "reviewed_files": {
-    "README.md": "9026e4b6f3828242ccaf89e5259c47d97629a521d80d89b42b5359db1d246583",
+    "README.md": "5db83c8ff99df75c45f470de4dbbae65c434f74620aa8489b9aacdbe72f7f3ad",
     "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
     "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
     "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
@@ -88,18 +88,18 @@
     "climate/temp/stations.csv": "3b49828d499ffb215f19c9db6a0be54d23c1835d832f7958da552484bfaab6da",
     "climate/temp/test_station.py": "83324c45acee56c3096962044599ccf614408ba13e4038640b9112bcc058e217",
     "research/protocol.md": "27375871d4159d243e01ed1caa922490ecf6bc17ac24ab38b623b8f259a0389c",
-    "research/reproduce.md": "6f3d4206b0be1bc00e36901d567c85c8789775dafcca14d91c525fa93148062d",
-    "research/review.md": "2e19620f0c6afb22b44bb39c083c6cc8da41afb5dc3a968d2298b086b1e27d19",
+    "research/reproduce.md": "0678010866aebe75242404e8ba38212e2724400f1c349e11c362985c4f96ae8d",
+    "research/review.md": "184fef0bc2cf2b65d0a8c3bc14ae17b9ff7d1d2913e6612e8e6dc2c62dcfbc67",
     "report/airport.csv": "c8082e8e9b3d267989d6b79268c60ee9ebfcb8dc360aa4acedf48cdfe119bade",
     "check_climate.py": "1de7805fab7349a42cc6fe51de9ec16a1c0235fc7e938b8c642bf2d110c2a395",
-    "climate_analysis.py": "8095db78595270ccf136bb51db129b8039e9bb14a6eb76be5659e4eda60ba773",
-    "climate_refresh.py": "cdf0ac5d477272effa5d9fc94342df9b57828f2674783cd12ee99e5dfe2f815d",
+    "climate_analysis.py": "84a5024b1f5ad11d9a667e612f18a70efabda209b8d719dba83ac0355a4caad5",
+    "climate_refresh.py": "7704f96ea6079cd9c131cc0cdb4e226b3ea377f07283a58976a9716d2a44ef38",
     "climate_sources.py": "7dda0825fd8916126bf230d09ef5ccab15cba5656f49043f76cb448993d0633c",
     "diagnostics.py": "1f4bfaa516d6e375636917044c58ed63eabe423949c77cc6cf57f2513bc2f4a2",
     "figures.py": "2115335ec8f90430b67b2a3acd31ea9c1f6ab863b2a141e3ab4969f011f3e312",
     "local_charts.py": "49ded2c57e3f5547da241700d6cbf72fe3169c4b1181216f0d5fdc6069667828",
     "test_airport.py": "bb05872d91b889dca1ea05939ed62104f9e58f6312c481861ed072e15c61aa6d",
-    "test_climate_analysis.py": "4b5f6be6090c2b515ed78eb3007399afd22fb44a8388f746d00d62fbf2dc367a",
+    "test_climate_analysis.py": "bd6ee0caa74e6be12fe2ac34e67a7063b2e46170e2436c0718d6db418a04e243",
     "test_climate_refresh.py": "fc7a50de401e885204dba35eb9027d20386f3ec94b58366ed1bc011ad7eaa734",
     "test_diagnostics.py": "2c87df6c13b6548baf9925ac78e02f6b501808210b2df34754f95b2ffaee8b77",
     "test_history.py": "20e1373721a06ec6a12a3c3cc0a7fb24cf281c7718e8873ce9dc48ee4a6ecf8e",
@@ -110,10 +110,13 @@
     "climate.ipynb": "6f843ab99469f29d27b956d0b00506f0ee3be9f11edfc7a429948114a236c15d",
     "docs/diagnostics.md": "1f92b90a22e80740113f11e630c5816d14386efa15b10330d3bfe6e0e9293023",
     "docs/styles/velocity.mplstyle": "fc9cffa0e10ae1d70d16a7d1b0e9cbb7a9a38a605c6c7cb9f17401fba577bec7",
-    "requirements.txt": "d0066322d3ef6a963dfc3d2534ab36e16274c51b251f0aa9d5e6e4cdfab4504c"
+    "requirements.txt": "d0066322d3ef6a963dfc3d2534ab36e16274c51b251f0aa9d5e6e4cdfab4504c",
+    "climate/results/temperature_years.csv": "875fb1dc29967ded587ee77149d0ca389d2fdfab672867df0f85636c02717d98",
+    "climate/results/temperature_decades.csv": "0c219080773ba227af2523dd024cf7d1c37ded6546e2e65d5df5e84876cf1840",
+    "climate/results/temperature_rolling.csv": "1574c3dc475c90a2e2bbb4c56b0efa0976af7023348dfa0aaacc143767da96e6"
   },
   "editorial": {
-    "report_sha256": "9026e4b6f3828242ccaf89e5259c47d97629a521d80d89b42b5359db1d246583",
+    "report_sha256": "5db83c8ff99df75c45f470de4dbbae65c434f74620aa8489b9aacdbe72f7f3ad",
     "record": "research/review.md",
     "decision": "pass",
     "figures": {

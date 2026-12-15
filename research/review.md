@@ -30,3 +30,13 @@ Two fresh reader agents interpreted the figures and captions before seeing the s
 7. The reader interpreted 56% as the 2023 mean of month-end mapped shares. The monthly record supports that interpretation and leaves location-specific duration unresolved.
 
 Both readers recognized long-term warming and the limits of the rainfall evidence. The final reader also distinguished the two-year airport comparison from the provincial trend. The [previous local review](../report/reading.md) covers the preserved [Edmonton report](../Edmonton.md).
+
+## Temperature comparisons between adjacent periods
+
+The calendar and seasonal tables use the same adjusted station and gridded data as the main study. An independent calculation from monthly provincial records and eight station series confirmed the comparisons. We checked the draft Markdown with a fresh reader before sharing the calculations.
+
+- The reader distinguished the 1990s station decrease of 0.17 °C from the provincial increase of 0.05 °C. The station mean was 2.89 °C.
+- The reader identified a winter decrease of 0.42 °C and a summer increase of 0.47 °C between the 2000s and 2010s. December belongs to the next winter.
+- The reader correctly interpreted the latest 0.42 °C rise and the overlap between moving comparisons. The final summary table replaces the draft chart. We checked the extreme and latest rows against the 58 differences. The table layout has not had a separate visual review.
+
+These are exploratory comparisons. The choice of years affects the size and direction of the differences. The primary tests are unchanged.
