@@ -1,7 +1,7 @@
 {
   "decisions": {},
   "reviewed_files": {
-    "README.md": "ea7dabf409111b79c7c87b646869e1f57ffdfb7e867a290d579f3c078dc87de7",
+    "README.md": "5c60b0d793cebb507a9e7481edba97e7ee603cb750e8d312b8bf939bdf76b8ac",
     "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
     "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
     "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
@@ -89,7 +89,7 @@
     "climate/temp/test_station.py": "83324c45acee56c3096962044599ccf614408ba13e4038640b9112bcc058e217",
     "research/protocol.md": "27375871d4159d243e01ed1caa922490ecf6bc17ac24ab38b623b8f259a0389c",
     "research/reproduce.md": "6a4c59a995a811762ca083f338a9c29114cbf4ec63921de17346ab7f169ce46c",
-    "research/review.md": "aed4ad139f42967c8193327d612e9956b5ab5b11448e10f9a295858055e0e9c6",
+    "research/review.md": "dd30e5b3a339cf7e4bf8bc80d33f8788a52419f47f92c3c74c8d3c7725d2dce7",
     "report/airport.csv": "c8082e8e9b3d267989d6b79268c60ee9ebfcb8dc360aa4acedf48cdfe119bade",
     "check_climate.py": "1de7805fab7349a42cc6fe51de9ec16a1c0235fc7e938b8c642bf2d110c2a395",
     "climate_analysis.py": "84a5024b1f5ad11d9a667e612f18a70efabda209b8d719dba83ac0355a4caad5",
@@ -136,10 +136,10 @@
     "docs/2026-outlier-audit.md": "84f11b433459d7ae31aa818e88746ac076f8b16f83e9c598843b4eaa669fc198",
     "docs/readme-visualization-audit.md": "55ece8731a8d0db8b2cbccd55fc8f95ec707beef018ecc6cfc2a5718a7600c4a",
     "check_outliers.py": "b7e17c23906c82b358b0b498b03ee3eb396661994408d8be03b4fea5e0ab66e1",
-    "review/openings.txt": "40bdbd6613f6630582adc0fe0eb5355a4ed1ae8ee888a2b9c41c09d3f00ebc91"
+    "review/openings.txt": "5cfa2f4b8cb3e03e7753a5302a5c1d08b8b34ca57955fa454c9a92ab03597b24"
   },
   "editorial": {
-    "report_sha256": "ea7dabf409111b79c7c87b646869e1f57ffdfb7e867a290d579f3c078dc87de7",
+    "report_sha256": "5c60b0d793cebb507a9e7481edba97e7ee603cb750e8d312b8bf939bdf76b8ac",
     "record": "research/review.md",
     "decision": "pass",
     "figures": {

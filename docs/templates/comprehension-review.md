@@ -1,8 +1,16 @@
 # Reader comprehension review
 
+## Data report review
+
+Check the [eight sections](../PLAIN_LANGUAGE.md#data-report-structure) in order. Record the original and final length for revisions. Ask a reader to find the input series, explain one calculation and locate its result and reproduction instructions. Check translated headings and links. Keep each source qualification with the number it describes.
+
 ## Heading review
 
 Show the reader only the [headings](../PLAIN_LANGUAGE.md#compact-headings) for ten seconds. Ask where they would find two specific comparisons. Record any unclear or overlapping labels, revise them and check navigation in each edition.
+
+## Paragraph spacing
+
+Check [paragraph layout](../PLAIN_LANGUAGE.md#paragraph-layout) in each web edition at 375 px and desktop width. Confirm that consecutive paragraphs align on the left, have no first-line indent and show a single 1em gap. Include a paragraph following a sidenote when available.
 
 ## Questions for the reader
 
