@@ -1,7 +1,7 @@
 {
   "decisions": {},
   "reviewed_files": {
-    "README.md": "ec9f081b37ed93eb69fd30ebf8c381754fbddd67694093561d8566c10b9d6d81",
+    "README.md": "0bb1d81d2cd36c0beb4976474801152832682cd72c3193afadfa650ad21e8093",
     "report/history_changes.csv": "5ed3545802840adc353dea0c62fcf9394f0895c02e7e6604475cb9f575a486f5",
     "report/periods.csv": "bad4cf5cd83806816c75e4dc3de846d4ff6e7d971e77912ad732125d776a394e",
     "report/reading.md": "f085ef43cb48ad850e0692233cc22390348fa60b43d909a9c574927fbd74ca8a",
@@ -89,7 +89,7 @@
     "climate/temp/test_station.py": "83324c45acee56c3096962044599ccf614408ba13e4038640b9112bcc058e217",
     "research/protocol.md": "27375871d4159d243e01ed1caa922490ecf6bc17ac24ab38b623b8f259a0389c",
     "research/reproduce.md": "6a4c59a995a811762ca083f338a9c29114cbf4ec63921de17346ab7f169ce46c",
-    "research/review.md": "dd30e5b3a339cf7e4bf8bc80d33f8788a52419f47f92c3c74c8d3c7725d2dce7",
+    "research/review.md": "db538a2ba583ac94db96f519c2e9fc978385a0c0d40154613f457d84fe58e47f",
     "report/airport.csv": "c8082e8e9b3d267989d6b79268c60ee9ebfcb8dc360aa4acedf48cdfe119bade",
     "check_climate.py": "1de7805fab7349a42cc6fe51de9ec16a1c0235fc7e938b8c642bf2d110c2a395",
     "climate_analysis.py": "84a5024b1f5ad11d9a667e612f18a70efabda209b8d719dba83ac0355a4caad5",
@@ -136,10 +136,10 @@
     "docs/2026-outlier-audit.md": "84f11b433459d7ae31aa818e88746ac076f8b16f83e9c598843b4eaa669fc198",
     "docs/readme-visualization-audit.md": "55ece8731a8d0db8b2cbccd55fc8f95ec707beef018ecc6cfc2a5718a7600c4a",
     "check_outliers.py": "b7e17c23906c82b358b0b498b03ee3eb396661994408d8be03b4fea5e0ab66e1",
-    "review/openings.txt": "0a6ec97b82f7aca25e8787d37cabf122c6877f8e0c2001373252761016ac84d1"
+    "review/openings.txt": "5ebd1315a319e2c2dd913f77b37d8415a333b42c60a59365d43777d78ccb3523"
   },
   "editorial": {
-    "report_sha256": "ec9f081b37ed93eb69fd30ebf8c381754fbddd67694093561d8566c10b9d6d81",
+    "report_sha256": "0bb1d81d2cd36c0beb4976474801152832682cd72c3193afadfa650ad21e8093",
     "record": "research/review.md",
     "decision": "pass",
     "figures": {
@@ -210,7 +210,7 @@
     "point_first": {
       "outline": "review/openings.txt",
       "decision": "pass",
-      "reading": "Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024, with winter warming faster than summer. Temperatures rose in 43 of 58 overlapping comparisons of consecutive ten-year periods. Provincial precipitation showed no clear trend from 1949 to 2023. The five rainfall stations cannot establish a recent provincial trend, and the drought trend depends on the end year. Only the rise in average temperature passed the statistical check across six main climate indicators."
+      "reading": "Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024, fastest in winter, while annual precipitation had no clear long-term trend, drought estimates depended on the end date and local station results had narrower coverage."
     }
   },
   "edmonton_editorial": {

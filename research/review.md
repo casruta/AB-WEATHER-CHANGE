@@ -87,3 +87,18 @@ The [primary results](../climate/results/primary.csv) support the two provincial
 ## Data report review
 
 The revised methods explain the trend per decade and the adjustment for six tests. The estimated temperature increase was 0.31 °C per decade. Annual precipitation showed no clear trend. The review checked the opening sentences, section order and explanation of the calculations against the reported results.
+
+## Attribution review, 17 December 2026
+
+An independent AI reader first read the [opening sentences](../review/openings.txt) and reported the following.
+
+> Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024, fastest in winter, while annual precipitation had no clear long-term trend, drought estimates depended on the end date and local station results had narrower coverage.
+
+The reader confirmed this interpretation in context. An independent AI verifier checked the revised wording against the [source register](../climate/sources.csv) and the records below.
+
+- Lines 23 and 25 identify Environment and Climate Change Canada as the publisher of [station records](../climate/temp/README.md) and [climate grids](../climate/grid/README.md). The Government of Alberta supplied the provincial boundary. The author selected grid cells and calculated averages. The eight temperature locations differ from the [five rainfall stations](../climate/rain/README.md).
+- Line 33 identifies Agriculture and Agri-Food Canada as the publisher of the [Canadian Drought Monitor maps](../climate/drought/methods.md). The author calculated the annual average of 12 month-end shares.
+- Line 119 identifies the adjustment for time. I checked the [association](../climate/results/models.csv) by fitting annual precipitation to year and temperature with an intercept for the 75 complete years. The result rounds to 12 mm less precipitation per 1 °C of additional warmth. It cannot establish causation. The reader confirmed that the active wording preserves this distinction.
+- Line 147 distinguishes Environment and Climate Change Canada’s estimates of missing temperatures from the author’s check excluding years with more than 36 estimated days at any site.
+
+The English report grew from 2,551 to 2,616 whitespace-separated words including Markdown. The French text clarifies the Holm correction and the averaging of rain shares. The French wording also identifies the June 2005 map as the source of a gap in [drought classification](../climate/drought/monthly.csv). Both editions passed the attribution scan. The existing Python checks reproduced the climate results from retained data and matched the Edmonton tables to the archived station exports. Numerical values, methodology, charts and link destinations are unchanged.
