@@ -102,3 +102,11 @@ The reader confirmed this interpretation in context. An independent AI verifier 
 - Line 147 distinguishes Environment and Climate Change Canada’s estimates of missing temperatures from the author’s check excluding years with more than 36 estimated days at any site.
 
 The English report grew from 2,551 to 2,616 whitespace-separated words including Markdown. The French text clarifies the Holm correction and the averaging of rain shares. The French wording also identifies the June 2005 map as the source of a gap in [drought classification](../climate/drought/monthly.csv). Both editions passed the attribution scan. The existing Python checks reproduced the climate results from retained data and matched the Edmonton tables to the archived station exports. Numerical values, methodology, charts and link destinations are unchanged.
+
+## Review of terminology and meaning in both languages
+
+An independent AI reader read the openings first and then checked the complete English and French drafts. The reader understood the comparison as follows.
+
+> Alberta warmed by an estimated 0.31 °C per decade from 1948 to 2024. Precipitation showed no clear long-term trend, and the drought trend depended on the end date.
+
+A separate AI verifier checked the wording against the retained records. The 2023 drought maps give a mean monthly share of 55.77% for moderate or worse drought. The five rainfall stations provide no observations north of 55° N. The eight temperature stations track daily lows below −20 °C separately from daily highs of at least 30 °C.

@@ -4,17 +4,17 @@
 
 **Alberta’s average temperature rose by an estimated 0.31 °C per decade from 1948 to 2024.** Winter temperatures rose fastest.
 
-**Alberta’s total precipitation showed no clear long-term increase or decrease from 1949 to 2023.** This measure includes the water in snow. I analysed rainfall separately at five stations from 1961 to 2003.
+**Alberta’s total precipitation showed no clear long-term increase or decrease from 1949 to 2023.** The provincial totals combine rain and the water equivalent of snow. At five stations, I could examine rain separately from 1961 to 2003.
 
 ## Key findings
 
-- Alberta warmed by 0.61 °C per decade in winter and 0.22 °C in summer.
-- At eight stations, the average annual number of days below −20 °C fell from 47 in 1949–1958 to 32 in 2011–2020.
-- Mapped drought coverage peaked in 2023, averaging 56% of Alberta’s area.
+- Alberta’s average winter temperature rose by 0.61 °C per decade from 1949 to 2024. Summer temperatures rose by 0.22 °C per decade from 1948 to 2024.
+- At eight stations, the average number of days per year with a low below −20 °C fell from 47 in 1949–1958 to 32 in 2011–2020.
+- In 2023, moderate or worse drought covered an average of 56% of Alberta on month-end maps, the highest annual average from 2003 to 2025.
 
 ## Introduction
 
-Alberta can warm over decades even when temperatures fall from one year to the next. I compare annual and seasonal changes across the province, then examine rainfall, temperature extremes and drought. The Edmonton update compares the same dates in 2025 and 2026.
+Alberta was cooler in 2024 than in 2023, yet 2024 was warmer than the 1961–1990 average. To put annual swings in context, I compared each year with the one before it and with the historical average. I also examined how often Alberta stations recorded extreme temperatures and heavy rain. For Edmonton, I compared the same dates in 2025 and 2026.
 
 [Explore the calculations](climate.ipynb) · [Check the six main findings](climate/results/primary.csv) · [Read the Edmonton update](#edmonton-in-2026)
 
@@ -22,29 +22,29 @@ Alberta can warm over decades even when temperatures fall from one year to the n
 
 Environment and Climate Change Canada publishes the station records and estimates temperature and precipitation between stations. I used the Government of Alberta’s boundary files to select the grid cells for the provincial averages. The [source register](climate/sources.csv) lists these datasets. The [Edmonton register](sources.csv) identifies the daily station records for the local update.
 
-The [provincial temperature series](climate/grid/README.md) covers 1948–2024. For 1949–2020, I compared adjusted temperatures at [eight stations](climate/temp/README.md) in or near Edmonton, Calgary, Banff, Fort McMurray, Grande Prairie, Red Deer, Wetaskiwin and Stettler. The rainfall comparison covers five stations with continuous daily records for 1961–2003.
+The [provincial temperature series](climate/grid/README.md) covers 1948–2024. For 1949–2020, I compared adjusted temperatures at [eight stations](climate/temp/README.md) in or near Edmonton, Calgary, Banff, Fort McMurray, Grande Prairie, Red Deer, Wetaskiwin and Stettler. The five stations with complete daily rainfall records for 1961–2003 include two near Edmonton and none north of 55° N. I could not estimate rainfall across Alberta from those five stations alone.
 
 ## Statistical methods
 
-I weighted each of the 7,021 grid cells by its area for provincial averages and gave each station equal weight for station averages. I subtracted the 1961–1990 average from each year’s provincial temperature. Subtracting successive values gives the year-to-year change.
+I weighted each of the 7,021 grid cells by its area for provincial averages and gave each station equal weight for station averages. For each grid cell, I compared each month’s temperature with its 1961–1990 average for the same calendar month. I averaged the 12 monthly differences to calculate the annual departure from that baseline.
 
 I fitted a straight line to each annual series by least squares and multiplied its slope by ten to estimate change per decade. I resampled blocks of consecutive years’ deviations from the line 1,999 times to calculate approximate 95% intervals for each trend. I used the Holm adjustment to reduce false positives across the six tests.
 
 For each ten-year comparison, I subtracted the earlier average from the later one. I first used complete calendar decades, then shifted the two ten-year periods forward one year at a time. Agriculture and Agri-Food Canada publishes the Canadian Drought Monitor maps. I used them to calculate the share of Alberta in moderate or worse drought at each month’s end. I averaged those 12 percentages for each year.
 
-The [annual](climate/results/temperature_years.csv) and [decade](climate/results/temperature_decades.csv) tables distinguish station averages from differences relative to the historical average. In these tables, `stations_mean_c` gives the station average. Columns ending in `_anomaly_c` measure departures from the historical average and `_change_c` compares successive periods. Blanks mark unavailable comparisons or observations.
+The [annual](climate/results/temperature_years.csv) and [decade](climate/results/temperature_decades.csv) tables report three kinds of temperature values in °C. The column `stations_mean_c` gives the average temperature across eight stations. Columns ending in `_anomaly_c` show differences from the 1961–1990 average. Those ending in `_change_c` compare successive periods. Blanks mark unavailable comparisons or observations.
 
 ## Results
 
 ### Annual temperature changes
 
-The 37 year-to-year increases in Alberta’s average temperature added up to more than the 39 decreases from 1948 to 2024. Across Alberta, the first ten years of the record averaged 0.84 °C below the 1961–1990 average. The last ten averaged 1.36 °C above it.
+Alberta warmed over the full period even though the annual average temperature fell more often than it rose. The 37 increases outweighed the 39 decreases. In 1948–1957, Alberta averaged 0.84 °C below the 1961–1990 average. In 2015–2024, it averaged 1.36 °C above it.
 
 ![An upward trend in Alberta temperatures spans years with both increases and decreases.](climate/figures/annual.png)
 
 **Figure 1. Alberta’s average temperature rose over the long term even though 39 of 76 years were cooler than the year before.** The upper line shows how much warmer or cooler each year from 1948 to 2024 was than Alberta’s 1961–1990 average. The lower bars show the change from the previous year in °C. In 2024, Alberta was 1.69 °C above the historical average and 1.30 °C cooler than in 2023. Zero means a match with the comparison in each panel. [Annual temperatures and changes](climate/results/annual.csv)
 
-The estimated increase in Alberta’s average temperature has an approximate 95% interval of **0.23 to 0.39 °C per decade**. Starting in 1970, 1990, 2000 or 2010 still gives a positive trend. [Alternative periods](climate/results/sensitivity.csv) · [Acceleration estimates](climate/results/models.csv)
+The warming trend persisted when I changed the starting year from 1948 to 1970, 1990, 2000 or 2010 and kept 2024 as the end year. For the full period, the approximate 95% interval for the warming rate runs from **0.23 to 0.39 °C per decade**. The data leave open whether warming has accelerated. [Alternative periods](climate/results/sensitivity.csv) · [Acceleration estimates](climate/results/models.csv)
 
 ### Eight weather stations
 
@@ -54,7 +54,7 @@ The estimated increase in Alberta’s average temperature has an approximate 95%
 
 ### Warming by decade
 
-**Alberta’s average temperature rose by 0.05 °C to 0.84 °C in the six comparisons between complete calendar decades.** The largest increase came between the 1970s and the 1980s. The smallest came between the 1980s and the 1990s.
+**Every calendar decade from the 1960s through the 2010s was warmer in Alberta than the one before it.** The largest increase in average temperature was 0.84 °C from the 1970s to the 1980s. The smallest was 0.05 °C from the 1980s to the 1990s.
 
 ![Average temperature rose in all six calendar comparisons. Moving the dates gives 43 increases and 15 decreases.](climate/figures/decades.png)
 
@@ -79,7 +79,7 @@ Each change in °C compares the row’s ten-year average with the one immediatel
 
 ### Alternative ten-year periods
 
-Across 58 overlapping comparisons of consecutive ten-year periods, Alberta’s average temperature rose **43 times** and fell **15 times**. I moved both start dates forward one year at a time. Neighbouring comparisons share 19 years, so they cannot count as independent tests of acceleration.
+The second ten-year period was warmer in **43 of 58 comparisons** and cooler in **15**. I started by comparing 1958–1967 with 1948–1957, then moved both periods forward one year at a time. Consecutive comparisons share 19 years, so they cannot serve as independent tests of whether warming accelerated.
 
 | Alberta comparison | Earlier period | Later period | Change in mean temperature |
 |---|---|---|---:|
@@ -97,7 +97,7 @@ In [all 58 comparisons](climate/results/temperature_rolling.csv), the start and 
 
 ### Seasonal changes by decade
 
-Between the 1970s and the 1980s, Alberta’s average temperature rose by 2.36 °C in winter and 0.22 °C in summer. In the 2010s, winter temperatures fell while summer temperatures rose.
+Between the 1970s and the 1980s, Alberta’s average temperature rose by 2.36 °C in winter and 0.22 °C in summer. Compared with the 2000s, the 2010s had cooler winters and warmer summers on average.
 
 | Alberta, later decade vs. previous decade | Winter °C | Spring °C | Summer °C | Autumn °C |
 |---|---:|---:|---:|---:|
@@ -116,7 +116,7 @@ The four seasons run from December to November, so the seasonal comparisons cove
 
 **Figure 5. Alberta’s annual precipitation varied considerably from 1949 to 2023 without a clear long-term trend.** The solid line shows each year’s total in millimetres (mm), including the water in snow. The dashed line estimates a decrease of 0.52 mm per decade. The approximate 95% interval runs from a decrease of 5.00 mm to an increase of 3.64 mm per decade. Both directions remain plausible. [Annual provincial observations](climate/grid/annual.csv) · [Trend estimates](climate/results/primary.csv)
 
-For years with both measurements, I adjusted for the time trend and found that years 1 °C warmer averaged about 12 mm less precipitation. [Analysis of overlapping years](docs/diagnostics.md)
+Warmer years tended to be drier in Alberta from 1949 to 2023. After accounting for the long-term trend, I found that a 1 °C difference in average temperature corresponded to about 12 mm less precipitation in the warmer year. This comparison cannot establish what caused the difference. [Analysis of overlapping years](docs/diagnostics.md)
 
 ### Regional climate trends
 
@@ -132,7 +132,7 @@ The fastest temperature rise was in northern Alberta at and north of 56° N, at 
 
 **Figure 7. The average across five Alberta stations showed no clear trend in annual rainfall or the amount that fell on rainy days from 1961 to 2003.** The upper panel shows total rain in millimetres (mm). The lower panel averages only days with at least 1 mm of rain. Each station has equal weight. Dashed lines average the latest ten years, including the year shown. [Station averages](climate/results/annual.csv) · [Daily rainfall methods](climate/rain/README.md)
 
-At the five stations, days with at least 1 mm of rain averaged 46.1 per year in 1961–1970 and 46.9 in 1994–2003. The average number of days reaching 20 mm fell slightly from 3.12 to 2.94. The evidence is inconclusive for both heavy rain days and the longest annual stretch with less than 1 mm of total precipitation per day.
+The five stations averaged 46.1 days a year with at least 1 mm of rain in 1961–1970 and 46.9 in 1994–2003. Days with at least 20 mm of rain averaged 3.12 and 2.94 per year, respectively. Over the full 1961–2003 period, I found no clear trend in the frequency of heavy rain or the length of the longest dry spell each year. I counted consecutive days with less than 1 mm of total precipitation per day as a dry spell.
 
 At the five stations, rain’s average share of the water from rain and snow rose from 65.3% in 1961–1970 to 69.3% in 1994–2003. I calculated the share for each station and year before averaging. The average amount of water from snowfall fell from 174 to 142 mm, while rainfall averaged about 334 mm in both periods. [Rain and snow breakdown](climate/results/indicators.csv) · [Snow season dates](climate/rain/snow_season.csv)
 
@@ -144,7 +144,7 @@ Nine years in 1991–2020 exceeded the temperature threshold for Alberta’s war
 
 **Figure 8. On average, eight Alberta stations recorded fewer days with lows below −20 °C over 1949–2020.** The upper line counts days per year with highs of at least 30 °C. The lower line counts days with lows below −20 °C. Each station has equal weight. The dashed lines average ten years ending in the year shown. The two panels use different scales. [Annual station averages](climate/results/annual.csv) · [Station records](climate/temp/annual.csv)
 
-At the eight stations, days below −20 °C fell from 47 to 32 per year on average between 1949–1958 and 2011–2020, while days reaching 30 °C averaged 3.4 and 3.6 respectively. Environment and Climate Change Canada estimated missing temperatures using nearby observations. I excluded years when any site had more than 36 estimated days as a check. The 60 remaining years from 1949 to 2014 still show a decline in very cold days. [Station selection](climate/temp/README.md)
+The eight stations averaged 47 days a year with lows below −20 °C in 1949–1958 and 32 in 2011–2020. Days with highs of at least 30 °C averaged 3.4 and 3.6 per year, respectively. Environment and Climate Change Canada estimated missing temperatures using nearby observations. To check how those estimates affected the result, I excluded years when any station had more than 36 days with estimated temperatures. The 60 remaining years from 1949 to 2014 still show a decline in very cold days. [Station selection](climate/temp/README.md)
 
 ### Drought coverage in 2023
 
@@ -154,7 +154,7 @@ At the eight stations, days below −20 °C fell from 47 to 32 per year on avera
 
 ### Drought trends
 
-Alberta’s estimated drought trend depends on the end date, declining from 2003 to 2020 but rising from 2003 to 2025. June 2005 had no classified area in Alberta. The short record and changing coverage leave the long-term direction uncertain. [Drought methods](climate/drought/methods.md) · [Precipitation shortages over 12 months](climate/results/spi12.csv)
+The estimated trend in the share of Alberta in moderate or worse drought depends on the end date. I found a decline from 2003 to 2020 and an increase from 2003 to 2025. The June 2005 map left all of Alberta unclassified. The short record and changing map coverage leave the long-term direction uncertain. [Drought methods](climate/drought/methods.md) · [Precipitation shortages over 12 months](climate/results/spi12.csv)
 
 ### Edmonton in 2026
 
@@ -167,13 +167,13 @@ From January 1 through December 13, Edmonton International Airport recorded **45
 | Most rain in one day | 32.9 mm | 45.9 mm |
 | Total new snowfall | 89.6 cm | 81.4 cm |
 
-The airport had two fewer days with at least 1 mm of rain, but the number of days reaching 20 mm rose from two to eight. [Check the airport observations](report/airport.csv)
+Edmonton International Airport recorded two fewer days with at least 1 mm of rain in 2026 than in the same period in 2025. The number of days with at least 20 mm of rain rose from two to eight. [Check the airport observations](report/airport.csv)
 
 From January 1 through December 13, 2026, Edmonton-area temperatures averaged 1.08 °C above their 2000–2024 average across 1,130 daily readings matched by station and calendar date. For the 1,063 pairs of readings from the same station and calendar day in both years, 2026 averaged 0.04 °C cooler than 2025. [Read the full Edmonton report](Edmonton.md) · [Compare the same dates](report/same_dates.csv)
 
 ### Six climate indicators
 
-Only the rise in Alberta’s average temperature passed the statistical test across all six indicators. The intervals for the other five measures include zero.
+Of the six trends I tested, only the rise in Alberta’s average temperature remained statistically significant after the Holm adjustment. For each of the other five measures, the 95% interval includes zero, so the direction of change remains uncertain.
 
 | Measurement | Period | Estimated change per decade | Approximate 95% interval |
 | --- | --- | ---: | ---: |
